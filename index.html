@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Royal Union — Bihar × Karwar (Maithili &amp; Konkani Heritage)</title>
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & ROYAL PALETTE
+    ============================================================ */
+    :root {
+      --bg-espresso: #1E0408;
+      --bg-wine-deep: #3A0A12;
+      --velvet: #4B0E17;
+      --velvet-soft: #5A131E;
+      --velvet-dark: #2C060C;
+      --gold: #D8B25E;
+      --gold-bright: #F2D282;
+      --gold-grad: linear-gradient(135deg, #F5DA8A 0%, #D9AA46 55%, #B88625 100%);
+      --gold-text-dark: #31060C;
+      --ivory: #FDF4E3;
+      --champagne: #E7C88B;
+      --champagne-muted: #C9A972;
+      --border-gold: rgba(216, 178, 94, 0.72);
+      --border-gold-soft: rgba(216, 178, 94, 0.36);
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ivory);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(216, 178, 94, 0.14), transparent 38%),
+        radial-gradient(circle at 80% 20%, rgba(168, 45, 58, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(216, 178, 94, 0.08), transparent 48%),
+        linear-gradient(160deg, var(--bg-espresso) 0%, var(--bg-wine-deep) 52%, #190307 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Golden Bokeh Field */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bokeh-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 218, 138, 0.45) 0%, rgba(216, 178, 94, 0.12) 45%, transparent 72%);
+      animation: bokehDrift linear infinite;
+      opacity: 0;
+    }
+    @keyframes bokehDrift {
+      0% { transform: translateY(20px) scale(0.8); opacity: 0; }
+      25% { opacity: 0.7; }
+      75% { opacity: 0.4; }
+      100% { transform: translateY(-90px) scale(1.15); opacity: 0; }
+    }
+
+    /* Decorative Desktop Hanging Marigold & Jasmine Corner Garlands */
+    .garland-left, .garland-right {
+      display: none;
+      position: fixed;
+      top: 0;
+      width: 240px;
+      height: auto;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+    }
+    .garland-left { left: 0; }
+    .garland-right { right: 0; transform: scaleX(-1); }
+    @media (min-width: 900px) {
+      .garland-left, .garland-right { display: block; }
+    }
+
+    /* Discreet Desktop View Switcher (Guest View / Compare Both) */
+    .desktop-switcher {
+      display: none;
+      position: relative;
+      z-index: 30;
+      padding: 14px 16px 6px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    @media (min-width: 920px) {
+      .desktop-switcher { display: flex; }
+    }
+    .switcher-pill {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(28, 5, 9, 0.85);
+      border: 1px solid var(--border-gold-soft);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .switcher-btn {
+      border: none;
+      background: transparent;
+      color: var(--champagne);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .switcher-btn.active {
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+      font-weight: 700;
+      box-shadow: 0 2px 12px rgba(217, 170, 70, 0.4);
+    }
+
+    /* Stage Container */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 0 0 36px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    @media (min-width: 520px) {
+      .stage { padding: 14px 20px 44px; }
+    }
+    .stage.compare-mode {
+      flex-wrap: wrap;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Royal Invite Card Container (Mobile-First 450px on Desktop) */
+    .invite-shell {
+      width: 100%;
+      max-width: 450px;
+      background: linear-gradient(180deg, var(--velvet) 0%, var(--velvet-soft) 50%, #3E0B13 100%);
+      border: 1.5px solid var(--border-gold);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(216, 178, 94, 0.14),
+        inset 0 0 38px rgba(242, 210, 130, 0.08);
+      position: relative;
+      overflow: hidden;
+      animation: cardFadeIn 0.45s ease;
+    }
+    @media (min-width: 520px) {
+      .invite-shell {
+        border-radius: 26px;
+      }
+    }
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Eyebrow Strip */
+    .eyebrow-strip {
+      background: linear-gradient(90deg, #2D060C 0%, #410B14 50%, #2D060C 100%);
+      border-bottom: 1px solid var(--border-gold-soft);
+      text-align: center;
+      padding: 9px 12px;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+
+    /* Header Bar */
+    .invite-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(34, 6, 11, 0.55);
+      border-bottom: 1px solid rgba(216, 178, 94, 0.24);
+      gap: 8px;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .icon-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold-soft);
+      background: rgba(34, 6, 11, 0.72);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(216, 178, 94, 0.16);
+    }
+    .heritage-badge {
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.13em;
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold-soft);
+      background: rgba(28, 5, 9, 0.65);
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    /* Hero Banner (3:2 aspect) */
+    .hero-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background: #2C060C;
+      overflow: hidden;
+    }
+    .hero-img, .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Ornate Gold Corner Filigree */
+    .corner-curl {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.92;
+    }
+    .corner-curl.tl { top: 8px; left: 8px; }
+    .corner-curl.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(28, 5, 9, 0.28) 0%, rgba(28, 5, 9, 0.12) 32%, rgba(44, 6, 12, 0.72) 76%, rgba(44, 6, 12, 0.96) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      z-index: 5;
+      text-align: center;
+      padding: 0 18px;
+    }
+    .hero-welcome {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      letter-spacing: 0.26em;
+      color: var(--champagne);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .hero-names {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.02;
+      color: var(--ivory);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+      letter-spacing: 0.02em;
+    }
+    .hero-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--gold-bright);
+      margin-top: 3px;
+    }
+
+    /* Royal Velvet & Gold Tapestry Fallback (NO cartoon SVGs!) */
+    .art-fallback {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(128, 28, 42, 0.65) 0%, rgba(56, 10, 18, 0.95) 68%, #240409 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .art-fallback::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(216, 178, 94, 0.35);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .art-fallback-motif {
+      width: 68px;
+      height: 68px;
+      opacity: 0.42;
+      margin-bottom: 8px;
+    }
+    .art-fallback-label {
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 7px;
+    }
+    .load-art-btn {
+      position: relative;
+      z-index: 6;
+      border: 1px solid rgba(242, 210, 130, 0.65);
+      background: rgba(30, 4, 8, 0.72);
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .load-art-btn:hover {
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+    }
+
+    /* Overlapping Scalloped Gold-Bordered Plaque */
+    .plaque-wrap {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      margin-top: -22px;
+      padding: 0 18px;
+    }
+    .plaque {
+      background: linear-gradient(180deg, #3A0A12 0%, #28050A 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(242, 210, 130, 0.22);
+      border-radius: 14px;
+      padding: 9px 22px;
+      text-align: center;
+      position: relative;
+      min-width: 245px;
+    }
+    .plaque::before, .plaque::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 9px;
+      color: var(--gold-bright);
+    }
+    .plaque::before { left: 9px; }
+    .plaque::after { right: 9px; }
+    .plaque-title {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .plaque-sub {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--ivory);
+      margin-top: 1px;
+    }
+
+    /* Invite Inner Content Padding */
+    .invite-body {
+      padding: 16px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Capsule Chapter Switcher Pill */
+    .chapter-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(26, 4, 8, 0.72);
+      border: 1px solid var(--border-gold-soft);
+      gap: 4px;
+    }
+    .chapter-tab {
+      border: none;
+      background: transparent;
+      color: var(--champagne);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 9px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.24s ease;
+    }
+    .chapter-tab.active {
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+      box-shadow: 0 4px 14px rgba(217, 170, 70, 0.35);
+    }
+
+    /* Royal Velvet Card */
+    .royal-card {
+      background: linear-gradient(180deg, rgba(64, 12, 20, 0.88) 0%, rgba(44, 7, 13, 0.94) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: inset 0 0 24px rgba(242, 210, 130, 0.05), 0 8px 22px rgba(0, 0, 0, 0.32);
+      position: relative;
+    }
+
+    /* Muhurtham & Reception Card */
+    .muhurtham-card {
+      text-align: center;
+      padding: 16px 14px;
+    }
+    .muhurtham-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.15;
+    }
+    .muhurtham-meta {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      margin-top: 5px;
+      text-transform: uppercase;
+    }
+    .muhurtham-desc {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--champagne);
+      margin-top: 4px;
+    }
+
+    /* Countdown Card */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .cd-tile {
+      background: linear-gradient(180deg, #3A0A12 0%, #240409 100%);
+      border: 1.2px solid var(--gold);
+      border-radius: 11px;
+      padding: 10px 4px;
+      text-align: center;
+      box-shadow: 0 0 14px rgba(216, 178, 94, 0.14), inset 0 1px 0 rgba(245, 218, 138, 0.28);
+    }
+    .cd-num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-family: var(--font-display);
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .countdown-caption {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--champagne);
+      margin-top: 10px;
+    }
+
+    /* Wide 16:9 Split Banners (Our Story & Cultural Blend) */
+    .split-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      border: 1.2px solid var(--border-gold);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .split-banner:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+    }
+    .banner-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(36, 5, 10, 0.84) 0%, rgba(36, 5, 10, 0.48) 58%, rgba(36, 5, 10, 0.35) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .banner-content {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      pointer-events: none;
+    }
+    .banner-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ivory);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+      line-height: 1.05;
+    }
+    .banner-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--gold-bright);
+      max-width: 260px;
+      margin-top: 4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+    .frosted-pill {
+      position: absolute;
+      bottom: 10px;
+      z-index: 6;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(28, 5, 9, 0.72);
+      border: 1px solid rgba(242, 210, 130, 0.52);
+      backdrop-filter: blur(6px);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ivory);
+      letter-spacing: 0.03em;
+      pointer-events: none;
+    }
+    .frosted-pill.left { left: 10px; }
+    .frosted-pill.right { right: 10px; }
+
+    /* Ceremony Snapshot List */
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .snapshot-item {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(26, 4, 8, 0.55);
+      border: 1px solid rgba(216, 178, 94, 0.25);
+    }
+    .snapshot-lbl {
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .snapshot-val {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--ivory);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    /* Interactive 5-Node Rituals Timeline */
+    .timeline-rail {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin: 14px 4px 10px;
+      padding: 0 4px;
+    }
+    .timeline-rail::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(216, 178, 94, 0.35), var(--gold-bright), rgba(216, 178, 94, 0.35));
+      z-index: 1;
+    }
+    .timeline-node {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--champagne-muted);
+      padding: 0;
+      width: 20%;
+    }
+    .node-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #2C060C;
+      border: 2px solid var(--gold);
+      transition: all 0.22s ease;
+    }
+    .timeline-node.active .node-dot {
+      background: var(--gold-grad);
+      border-color: var(--ivory);
+      box-shadow: 0 0 14px rgba(245, 218, 138, 0.85);
+      transform: scale(1.18);
+    }
+    .node-label {
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .timeline-node.active .node-label {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    .ritual-detail {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(24, 4, 8, 0.68);
+      border: 1px solid rgba(216, 178, 94, 0.35);
+      animation: fadeSoft 0.25s ease;
+    }
+    @keyframes fadeSoft {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reserved Gallery Pill */
+    .reserved-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px dashed rgba(216, 178, 94, 0.45);
+      background: rgba(28, 5, 9, 0.45);
+      color: var(--champagne);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    /* 3-Button Action Bar */
+    .action-bar {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .btn-primary-gold {
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(217, 170, 70, 0.32);
+      transition: transform 0.18s ease, filter 0.18s ease;
+      line-height: 1.25;
+    }
+    .btn-primary-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .btn-outline-gold {
+      background: rgba(34, 6, 11, 0.65);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 11px 6px;
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 1.25;
+    }
+    .btn-outline-gold:hover {
+      background: rgba(216, 178, 94, 0.16);
+      border-color: var(--gold-bright);
+    }
+
+    /* Floating Host Studio Button */
+    .studio-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 45;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #3A0A12 0%, #240409 100%);
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .studio-fab:hover {
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+    }
+
+    /* Overlays: Drawer & Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(14, 2, 4, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #4B0E17 0%, #29050B 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
+      position: relative;
+      color: var(--ivory);
+    }
+    .drawer-overlay {
+      justify-content: flex-end;
+      padding: 0;
+    }
+    .drawer-panel {
+      width: 300px;
+      max-width: 88vw;
+      height: 100%;
+      background: linear-gradient(180deg, #3A0A12 0%, #1F0408 100%);
+      border-left: 1.5px solid var(--gold);
+      padding: 22px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -16px 0 40px rgba(0, 0, 0, 0.7);
+    }
+    .studio-panel {
+      width: 360px;
+      max-width: 94vw;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold-soft);
+      background: rgba(24, 4, 8, 0.7);
+      color: var(--gold-bright);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .modal-eyebrow {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ivory);
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+    .modal-text {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--champagne);
+      margin-top: 10px;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-top: 12px;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: rgba(22, 3, 7, 0.72);
+      border: 1px solid var(--border-gold-soft);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold-bright);
+    }
+
+    /* Drawer Nav Links */
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 18px;
+    }
+    .nav-link {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ivory);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover {
+      background: rgba(216, 178, 94, 0.14);
+      border-color: rgba(216, 178, 94, 0.35);
+      color: var(--gold-bright);
+    }
+
+    /* Blessings List */
+    .blessing-item {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(24, 4, 8, 0.6);
+      border: 1px solid rgba(216, 178, 94, 0.28);
+      margin-top: 8px;
+    }
+    .blessing-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ivory);
+    }
+    .blessing-author {
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Studio Upload Slots */
+    .upload-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(22, 3, 7, 0.6);
+      border: 1px solid rgba(216, 178, 94, 0.28);
+      margin-top: 8px;
+    }
+    .upload-slot-meta {
+      font-size: 11px;
+      color: var(--champagne);
+    }
+    .upload-slot-meta strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: #2C060C;
+      border: 1px solid var(--gold-bright);
+      color: var(--ivory);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Hidden file input */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Golden Bokeh Particles -->
+  <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
+
+  <!-- Decorative Hanging Marigold & Jasmine Corner Garlands (Desktop) -->
+  <svg class="garland-left" viewBox="0 0 260 220" aria-hidden="true">
+    <path d="M-10,10 Q60,120 140,85 Q195,62 245,0" fill="none" stroke="#8C5A1E" stroke-width="2.5"/>
+    <path d="M-10,32 Q50,155 120,120 Q175,92 220,0" fill="none" stroke="#D8B25E" stroke-width="1.4" opacity="0.65"/>
+    <!-- Hanging Jasmine Tassel -->
+    <g transform="translate(52,110)">
+      <line x1="0" y1="0" x2="0" y2="54" stroke="#F6E8CC" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="0" cy="18" r="5" fill="#FDF4E3"/><circle cx="0" cy="29" r="5" fill="#FDF4E3"/><circle cx="0" cy="40" r="5" fill="#FDF4E3"/>
+      <circle cx="0" cy="56" r="8" fill="#E37B1F"/><circle cx="0" cy="56" r="4" fill="#F5C35B"/>
+    </g>
+    <g transform="translate(115,96)">
+      <line x1="0" y1="0" x2="0" y2="42" stroke="#F6E8CC" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="0" cy="16" r="4.5" fill="#FDF4E3"/><circle cx="0" cy="26" r="4.5" fill="#FDF4E3"/>
+      <circle cx="0" cy="42" r="7.5" fill="#B82C3C"/><circle cx="0" cy="42" r="3.5" fill="#F5DA8A"/>
+    </g>
+    <!-- Marigold & Rose Cluster -->
+    <g>
+      <circle cx="12" cy="42" r="13" fill="#D97518"/><circle cx="12" cy="42" r="7" fill="#F5B84B"/>
+      <circle cx="32" cy="70" r="14" fill="#B82C3C"/><circle cx="32" cy="70" r="6.5" fill="#F2D282"/>
+      <circle cx="56" cy="94" r="13" fill="#E68A22"/><circle cx="56" cy="94" r="6.5" fill="#FFE08C"/>
+      <circle cx="84" cy="96" r="12" fill="#FDF4E3"/><circle cx="84" cy="96" r="5" fill="#D8B25E"/>
+      <circle cx="114" cy="88" r="14" fill="#D97518"/><circle cx="114" cy="88" r="7" fill="#F5C35B"/>
+      <circle cx="144" cy="74" r="13" fill="#A92334"/><circle cx="144" cy="74" r="6" fill="#F5DA8A"/>
+      <circle cx="174" cy="54" r="12" fill="#E68A22"/><circle cx="174" cy="54" r="6" fill="#FFE08C"/>
+      <circle cx="202" cy="30" r="11" fill="#FDF4E3"/><circle cx="202" cy="30" r="4.5" fill="#D8B25E"/>
+    </g>
+  </svg>
+  <svg class="garland-right" viewBox="0 0 260 220" aria-hidden="true">
+    <path d="M-10,10 Q60,120 140,85 Q195,62 245,0" fill="none" stroke="#8C5A1E" stroke-width="2.5"/>
+    <path d="M-10,32 Q50,155 120,120 Q175,92 220,0" fill="none" stroke="#D8B25E" stroke-width="1.4" opacity="0.65"/>
+    <g transform="translate(52,110)">
+      <line x1="0" y1="0" x2="0" y2="54" stroke="#F6E8CC" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="0" cy="18" r="5" fill="#FDF4E3"/><circle cx="0" cy="29" r="5" fill="#FDF4E3"/><circle cx="0" cy="40" r="5" fill="#FDF4E3"/>
+      <circle cx="0" cy="56" r="8" fill="#E37B1F"/><circle cx="0" cy="56" r="4" fill="#F5C35B"/>
+    </g>
+    <g transform="translate(115,96)">
+      <line x1="0" y1="0" x2="0" y2="42" stroke="#F6E8CC" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="0" cy="16" r="4.5" fill="#FDF4E3"/><circle cx="0" cy="26" r="4.5" fill="#FDF4E3"/>
+      <circle cx="0" cy="42" r="7.5" fill="#B82C3C"/><circle cx="0" cy="42" r="3.5" fill="#F5DA8A"/>
+    </g>
+    <g>
+      <circle cx="12" cy="42" r="13" fill="#D97518"/><circle cx="12" cy="42" r="7" fill="#F5B84B"/>
+      <circle cx="32" cy="70" r="14" fill="#B82C3C"/><circle cx="32" cy="70" r="6.5" fill="#F2D282"/>
+      <circle cx="56" cy="94" r="13" fill="#E68A22"/><circle cx="56" cy="94" r="6.5" fill="#FFE08C"/>
+      <circle cx="84" cy="96" r="12" fill="#FDF4E3"/><circle cx="84" cy="96" r="5" fill="#D8B25E"/>
+      <circle cx="114" cy="88" r="14" fill="#D97518"/><circle cx="114" cy="88" r="7" fill="#F5C35B"/>
+      <circle cx="144" cy="74" r="13" fill="#A92334"/><circle cx="144" cy="74" r="6" fill="#F5DA8A"/>
+      <circle cx="174" cy="54" r="12" fill="#E68A22"/><circle cx="174" cy="54" r="6" fill="#FFE08C"/>
+      <circle cx="202" cy="30" r="11" fill="#FDF4E3"/><circle cx="202" cy="30" r="4.5" fill="#D8B25E"/>
+    </g>
+  </svg>
+
+  <!-- Discreet Desktop View Switcher (Guest View / Compare Both) -->
+  <div class="desktop-switcher">
+    <div class="switcher-pill" role="tablist" aria-label="View Mode">
+      <button class="switcher-btn active" data-viewmode="guest" type="button">Guest View</button>
+      <button class="switcher-btn" data-viewmode="compare" type="button">Compare Both</button>
+    </div>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage" id="stage"></main>
+
+  <!-- Subtle Floating Host Studio Button -->
+  <button class="studio-fab" id="studioFab" type="button">✦ Host Studio</button>
+
+  <!-- Hidden file input for live local artwork preview -->
+  <input type="file" id="artFileInput" accept="image/*" class="sr-only" />
+
+  <!-- Slide-out Royal Navigation Drawer -->
+  <div class="overlay drawer-overlay" id="navDrawerOverlay">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--border-gold-soft);">
+          <span style="font-family:var(--font-display);font-size:12px;letter-spacing:0.18em;color:var(--gold-bright);">ROYAL MENU</span>
+          <button class="icon-btn" id="closeNavBtn" type="button">✕</button>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-link" data-nav="engagement">Engagement · Feb 2027</button>
+          <button class="nav-link" data-nav="marriage">Marriage · May 2027</button>
+          <button class="nav-link" data-modal="storyModal">Our Story</button>
+          <button class="nav-link" data-modal="heritageModal">Cultural Blend</button>
+          <button class="nav-link" data-nav="rituals">Rituals &amp; Festivities</button>
+          <button class="nav-link" data-modal="rsvpModal">Royal RSVP</button>
+          <button class="nav-link" data-modal="venueModal">Venue Guide</button>
+          <button class="nav-link" data-modal="blessingsModal">Blessings Ledger</button>
+          <button class="nav-link" id="copyLinkNavBtn">Copy Share Link</button>
+          <button class="nav-link" id="openStudioNavBtn">Host Studio</button>
+        </nav>
+      </div>
+      <div style="padding-top:14px;border-top:1px solid var(--border-gold-soft);font-size:11px;color:var(--champagne-muted);text-align:center;">
+        <div style="font-family:var(--font-display);letter-spacing:0.14em;color:var(--gold-bright);margin-bottom:4px;">BIHAR × KARWAR</div>
+        Open access · No PIN required
+      </div>
+    </div>
+  </div>
+
+  <!-- Host Studio Drawer -->
+  <div class="overlay drawer-overlay" id="studioOverlay">
+    <div class="drawer-panel studio-panel">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-gold-soft);">
+          <span style="font-family:var(--font-display);font-size:12px;letter-spacing:0.18em;color:var(--gold-bright);">HOST STUDIO</span>
+          <button class="icon-btn" id="closeStudioBtn" type="button">✕</button>
+        </div>
+        <p style="font-size:11.5px;color:var(--champagne);margin-top:10px;line-height:1.45;">
+          Preview your 4 PNG artworks locally, edit names/dates live, or flip the default chapter after February 2027.
+        </p>
+
+        <!-- Artwork Upload Slots -->
+        <div style="margin-top:14px;">
+          <div class="form-label">1. Artwork Slots (assets/*.png)</div>
+          <div class="upload-slot">
+            <div class="upload-slot-meta"><strong>Engagement Hero (3:2)</strong>assets/engagement-hero.png</div>
+            <button class="load-art-btn" data-upload-slot="engagementHero" type="button">Load</button>
+          </div>
+          <div class="upload-slot">
+            <div class="upload-slot-meta"><strong>Marriage Hero (3:2)</strong>assets/marriage-hero.png</div>
+            <button class="load-art-btn" data-upload-slot="marriageHero" type="button">Load</button>
+          </div>
+          <div class="upload-slot">
+            <div class="upload-slot-meta"><strong>Our Story Banner (16:9)</strong>assets/our-story.png</div>
+            <button class="load-art-btn" data-upload-slot="ourStory" type="button">Load</button>
+          </div>
+          <div class="upload-slot">
+            <div class="upload-slot-meta"><strong>Cultural Blend (16:9)</strong>assets/cultural-blend.png</div>
+            <button class="load-art-btn" data-upload-slot="culturalBlend" type="button">Load</button>
+          </div>
+        </div>
+
+        <!-- Live Details Editor -->
+        <div style="margin-top:16px;">
+          <div class="form-label">2. Live Details</div>
+          <div class="form-group">
+            <label class="form-label">Couple Names</label>
+            <input class="form-input" id="studioNames" type="text" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Default Chapter (Same Link)</label>
+            <select class="form-select" id="studioDefaultChapter">
+              <option value="engagement">Engagement (Feb 2027)</option>
+              <option value="marriage">Marriage (May 2027)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Engagement City</label>
+            <input class="form-input" id="studioEngCity" type="text" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Marriage City</label>
+            <input class="form-input" id="studioMarCity" type="text" />
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+          <button class="btn-primary-gold" id="applyStudioBtn" type="button" style="width:100%;padding:11px;">Apply Live Preview</button>
+          <button class="btn-outline-gold" id="copyConfigBtn" type="button" style="width:100%;padding:10px;">Copy SITE_CONFIG Snippet</button>
+          <button class="btn-outline-gold" id="exportHtmlBtn" type="button" style="width:100%;padding:10px;">Export Configured HTML</button>
+        </div>
+      </div>
+      <p style="font-size:10px;color:var(--champagne-muted);margin-top:14px;text-align:center;">
+        Set <code>showStudioButton: false</code> before sharing with guests.
+      </p>
+    </div>
+  </div>
+
+  <!-- Our Story Modal -->
+  <div class="overlay" id="storyModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="storyModal" type="button">✕</button>
+      <div class="modal-eyebrow">Our Royal Chronicle</div>
+      <h3 class="modal-title">Two Worlds, One Shared Journey</h3>
+      <p class="modal-text">
+        We met amidst the quiet rhythm of the same workplace—two colleagues whose paths converged from remarkably different horizons. She carries the coastal grace of Karwar and a spirited devotion to mountain trails and bold adventures. He hails from the storied heart of Mithila, deeply loyal to unhurried comfort, warm tea, and the royal art of relaxation.
+      </p>
+      <p class="modal-text">
+        Between every summit she dreams of climbing and every serene afternoon he cherishes, we discovered a harmony that feels timeless, effortless, and unmistakably ours.
+      </p>
+    </div>
+  </div>
+
+  <!-- Cultural Blend Heritage Guide Modal -->
+  <div class="overlay" id="heritageModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="heritageModal" type="button">✕</button>
+      <div class="modal-eyebrow">Maithili × Konkani Heritage</div>
+      <h3 class="modal-title">Where Kohbar Meets the Coast</h3>
+      <p class="modal-text">
+        <strong style="color:var(--gold-bright);">Mithila (Bihar):</strong> Celebrated for sacred Kohbar wedding artistry adorned with lotus blooms, twin fish, sun, moon, and bamboo—symbols of auspiciousness, abundance, and eternal devotion. Ceremonies include <em>Chumavan</em> blessings and <em>Sindoor Daan</em>.
+      </p>
+      <p class="modal-text">
+        <strong style="color:var(--gold-bright);">Konkani (Karwar, Karnataka):</strong> Steeped in luminous silk sarees woven with gold zari, fragrant white jasmine garlands, emerald glass bangles, and sunlit coastline customs including the joyful <em>Kashi Yatra</em> ritual and sacred <em>Saptapadi</em> vows.
+      </p>
+    </div>
+  </div>
+
+  <!-- RSVP Modal -->
+  <div class="overlay" id="rsvpModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="rsvpModal" type="button">✕</button>
+      <div class="modal-eyebrow">Royal Response</div>
+      <h3 class="modal-title">Confirm Your Presence</h3>
+      <p style="font-size:12px;color:var(--champagne-muted);margin-top:4px;">
+        Placeholder RSVP saved locally for demo. Wire your WhatsApp link or Google Sheet in <code>SITE_CONFIG</code> anytime.
+      </p>
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label class="form-label">Honoured Guest Name</label>
+          <input class="form-input" id="rsvpName" required placeholder="e.g., Shri & Smt. Kulkarni" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label class="form-label">Attendance</label>
+            <select class="form-select" id="rsvpStatus">
+              <option>Joyfully Attending</option>
+              <option>Sending Blessings</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Guest Count</label>
+            <select class="form-select" id="rsvpCount">
+              <option>1 Guest</option>
+              <option selected>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4+ Family</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label class="form-label">Ceremony</label>
+            <select class="form-select" id="rsvpEvent">
+              <option value="engagement">Engagement (Feb)</option>
+              <option value="marriage">Marriage (May)</option>
+              <option value="both">Both Celebrations</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dietary Preference</label>
+            <select class="form-select" id="rsvpDiet">
+              <option>Vegetarian</option>
+              <option>Jain Vegetarian</option>
+              <option>No Preference</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary-gold" type="submit" style="width:100%;margin-top:16px;padding:12px;">Confirm Royal RSVP</button>
+      </form>
+      <div id="rsvpSuccess" style="display:none;text-align:center;padding:16px 6px;">
+        <div style="font-size:28px;color:var(--gold-bright);">✦</div>
+        <h4 style="font-family:var(--font-serif);font-size:24px;margin-top:4px;">With Our Warmest Gratitude</h4>
+        <p id="rsvpSuccessMsg" class="modal-text" style="font-size:15px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Venue Guide Modal -->
+  <div class="overlay" id="venueModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="venueModal" type="button">✕</button>
+      <div class="modal-eyebrow" id="venueModalEyebrow">Venue &amp; Travel Guide</div>
+      <h3 class="modal-title" id="venueModalTitle">Patna, Bihar</h3>
+      <p class="modal-text" id="venueModalAddress"></p>
+      <p class="modal-text" id="venueModalTravel" style="font-size:14.5px;color:var(--champagne-muted);"></p>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="btn-primary-gold" id="venueMapLinkBtn" type="button" style="flex:1;padding:11px;">Open Google Maps</button>
+        <button class="btn-outline-gold" data-close="venueModal" type="button" style="flex:1;padding:11px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blessings Ledger Modal -->
+  <div class="overlay" id="blessingsModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="blessingsModal" type="button">✕</button>
+      <div class="modal-eyebrow">Guest Blessings Ledger</div>
+      <h3 class="modal-title">Inscribe Your Blessings</h3>
+      <p style="font-size:11.5px;color:var(--champagne-muted);margin-top:4px;">
+        Stored locally in this browser. Connect to Google Sheets later for multi-device sharing.
+      </p>
+      <form id="blessingForm" style="margin-top:10px;">
+        <div class="form-group">
+          <input class="form-input" id="blessingName" required placeholder="Your Name" />
+        </div>
+        <div class="form-group">
+          <textarea class="form-textarea" id="blessingMsg" rows="2" required placeholder="Write a royal blessing for the couple..."></textarea>
+        </div>
+        <button class="btn-primary-gold" type="submit" style="width:100%;margin-top:10px;padding:11px;">Add to Blessings Ledger</button>
+      </form>
+      <div id="blessingsList" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       SINGLE EDITABLE CONFIGURATION BLOCK
+       Edit details, dates, venues, or swap image paths right here!
+    ============================================================ */
+    const SITE_CONFIG = {
+      defaultChapter: "engagement", // Flip to "marriage" after Feb 2027 without changing URL
+      showStudioButton: true,       // Flip to false before sharing with guests
+      coupleNames: "Ankit & Sneha",
+      heritageLabel: "Maithili & Konkani Heritage",
+      rsvpPlaceholderUrl: "https://wa.me/919876543210",
+      images: {
+        engagementHero: "assets/engagement-hero.png",
+        marriageHero: "assets/marriage-hero.png",
+        ourStory: "assets/our-story.png",
+        culturalBlend: "assets/cultural-blend.png"
+      },
+      engagement: {
+        eyebrow: "THE ENGAGEMENT · FEB 2027 (BIHAR)",
+        plaqueTitle: "ENGAGEMENT CEREMONY · FEB 2027",
+        city: "Patna, Bihar",
+        dateISO: "2027-02-14T18:00:00+05:30",
+        venueName: "The Royal Pavilion, Patna (Placeholder)",
+        venueAddress: "Heritage Gardens Avenue, Bailey Road, Patna, Bihar — Editable Address",
+        travelNote: "Nearest Airport: Jay Prakash Narayan International Airport (PAT) · Nearest Station: Patna Junction. Dress code: Royal Festive / Silk & Sherwani.",
+        mapUrl: "https://maps.google.com/?q=Patna,Bihar",
+        attire: "Royal Festive · Crimson & Gold"
+      },
+      marriage: {
+        eyebrow: "THE MARRIAGE · MAY 2027 (KARWAR)",
+        plaqueTitle: "THE ROYAL WEDDING · MAY 2027",
+        city: "Karwar, Karnataka",
+        dateISO: "2027-05-16T10:30:00+05:30",
+        venueName: "Seaside Heritage Courtyard, Karwar (Placeholder)",
+        venueAddress: "Arabian Coast Promenade, Karwar, Karnataka — Editable Address",
+        travelNote: "Nearest Station: Karwar Railway Station (Konkan Railway) · Nearest Airport: Goa (GOI / GOX). Weather tip: Coastal warm breeze; breathable silks & festive cottons encouraged.",
+        mapUrl: "https://maps.google.com/?q=Karwar,Karnataka",
+        attire: "Traditional Silk · Zari & Jasmine"
+      },
+      rituals: [
+        {
+          id: "haldi",
+          label: "Haldi",
+          time: "Day 1 · 10:00 AM (Placeholder)",
+          title: "Sacred Haldi Ceremony",
+          desc: "Golden turmeric blessings amidst coastal marigolds and joyful songs as both families gather to celebrate.",
+          dress: "Sunlit Marigold & Ivory"
+        },
+        {
+          id: "mehendi",
+          label: "Mehendi",
+          time: "Day 1 · 4:00 PM (Placeholder)",
+          title: "Mehendi & Emerald Bangles",
+          desc: "Intricate henna artistry paired with auspicious green Konkani glass bangles and Maithili folk melodies.",
+          dress: "Emerald Green & Festive Gold"
+        },
+        {
+          id: "sangeet",
+          label: "Sangeet",
+          time: "Day 2 · 7:00 PM (Placeholder)",
+          title: "The Royal Sangeet",
+          desc: "An enchanting evening under warm lanterns where North Indian rhythm greets the grace of the Konkan coast.",
+          dress: "Candlelit Jewel Tones"
+        },
+        {
+          id: "muhurtham",
+          label: "Muhurtham",
+          time: "Day 3 · 10:30 AM (Placeholder)",
+          title: "Sacred Muhurtham & Pheras",
+          desc: "Chumavan, Kashi Yatra, Sindoor Daan, and Saptapadi — uniting both ancestries beneath one sacred mandap.",
+          dress: "Traditional Silk Saree & Sherwani"
+        },
+        {
+          id: "feast",
+          label: "Royal Feast",
+          time: "Day 3 · 1:00 PM & Evening (Placeholder)",
+          title: "The Royal Banquet Feast",
+          desc: "A grand celebratory feast curating heritage delicacies from Mithila kitchens alongside coastal Karwar classics.",
+          dress: "Royal Reception Elegance"
+        }
+      ]
+    };
+
+    /* ============================================================
+       RUNTIME STATE
+    ============================================================ */
+    const state = {
+      chapter: getInitialChapter(),
+      viewMode: "guest", // "guest" | "compare"
+      activeRitual: "haldi",
+      sessionImages: {}, // Holds FileReader data URLs uploaded via Host Studio
+      uploadTargetSlot: null,
+      audioOn: false,
+      blessings: JSON.parse(localStorage.getItem("royal_union_blessings") || "null") || [
+        {
+          name: "Royal Court",
+          message: "May your union be blessed with serene mornings, grand mountain horizons, and timeless joy."
+        }
+      ]
+    };
+
+    function getInitialChapter() {
+      const h = (window.location.hash || "").replace("#", "").toLowerCase();
+      if (h === "engagement" || h === "marriage") return h;
+      return SITE_CONFIG.defaultChapter;
+    }
+
+    function getImageSrc(slot) {
+      return state.sessionImages[slot] || SITE_CONFIG.images[slot];
+    }
+
+    /* ============================================================
+       SHARED ORNATE SVG ELEMENTS (GEOMETRIC FILIGREE ONLY — NO CARTOONS)
+    ============================================================ */
+    const CORNER_CURL_SVG = `
+      <svg viewBox="0 0 60 60" fill="none" stroke="#F2D282" stroke-width="1.4" stroke-linecap="round">
+        <path d="M4,54 L4,14 Q4,4 14,4 L54,4"/>
+        <path d="M10,44 L10,18 Q10,10 18,10 L44,10" stroke-width="0.9" opacity="0.75"/>
+        <path d="M4,20 Q18,18 20,4" stroke-width="1"/>
+        <circle cx="14" cy="14" r="2.2" fill="#F2D282"/>
+      </svg>`;
+
+    const LOTUS_FILIGREE_SVG = `
+      <svg class="art-fallback-motif" viewBox="0 0 80 80" fill="none" stroke="#F2D282" stroke-width="1.2">
+        <circle cx="40" cy="40" r="34" stroke-dasharray="3 4" opacity="0.6"/>
+        <path d="M40,14 C30,28 30,44 40,56 C50,44 50,28 40,14 Z"/>
+        <path d="M40,20 C22,30 18,48 40,56 C62,48 58,30 40,20 Z" opacity="0.75"/>
+        <path d="M16,60 Q28,52 40,60 T64,60" opacity="0.8"/>
+        <circle cx="40" cy="36" r="3" fill="#F2D282"/>
+      </svg>`;
+
+    function buildImageHTML(slot, alt, className, label) {
+      const src = getImageSrc(slot);
+      return `
+        <div class="art-fallback" data-fallback-for="${slot}">
+          ${LOTUS_FILIGREE_SVG}
+          <div class="art-fallback-label">${label}</div>
+          <button class="load-art-btn" type="button" data-upload-slot="${slot}">Load Artwork</button>
+        </div>
+        <img src="${src}" alt="${alt}" class="${className}" style="position:relative;z-index:2;" onerror="this.style.display='none';" onload="this.style.display='block';" />
+      `;
+    }
+
+    /* ============================================================
+       BUILD INVITE CARD HTML (ENGAGEMENT OR MARRIAGE)
+    ============================================================ */
+    function buildInviteCard(chapter) {
+      const isEng = chapter === "engagement";
+      const cfg = isEng ? SITE_CONFIG.engagement : SITE_CONFIG.marriage;
+      const cdPrefix = isEng ? "eng" : "mar";
+      const activeRitualObj = SITE_CONFIG.rituals.find(r => r.id === state.activeRitual) || SITE_CONFIG.rituals[0];
+
+      return `
+      <article class="invite-shell" data-card="${chapter}">
+        <!-- Eyebrow Strip -->
+        <div class="eyebrow-strip">${cfg.eyebrow}</div>
+
+        <!-- Header Bar -->
+        <header class="invite-header">
+          <div class="brand-mark">
+            <span style="font-size:15px;">♛</span>
+            <span>The Royal Union</span>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn" type="button" data-action="menu" title="Menu" aria-label="Menu">☰</button>
+            <button class="icon-btn" type="button" data-action="audio" title="Toggle gentle royal chime" aria-label="Audio toggle">${state.audioOn ? "♪" : "🔇"}</button>
+            <span class="heritage-badge">BIHAR × KARWAR</span>
+          </div>
+        </header>
+
+        <!-- 3:2 Hero Banner -->
+        <div class="hero-wrap">
+          ${buildImageHTML(isEng ? "engagementHero" : "marriageHero", isEng ? "Royal Engagement Hero" : "Royal Marriage Hero", "hero-img", isEng ? "Engagement Artwork Slot (3:2)" : "Marriage Artwork Slot (3:2)")}
+          <div class="corner-curl tl">${CORNER_CURL_SVG}</div>
+          <div class="corner-curl tr">${CORNER_CURL_SVG}</div>
+          <div class="hero-vignette"></div>
+          <div class="hero-overlay">
+            <div class="hero-welcome">Welcome to Our Royal Union</div>
+            <h1 class="hero-names">${escapeHtml(SITE_CONFIG.coupleNames)}</h1>
+            <div class="hero-sub">${escapeHtml(SITE_CONFIG.heritageLabel)}</div>
+          </div>
+        </div>
+
+        <!-- Overlapping Scalloped Gold-Bordered Plaque -->
+        <div class="plaque-wrap">
+          <div class="plaque">
+            <div class="plaque-title">${cfg.plaqueTitle}</div>
+            <div class="plaque-sub">${escapeHtml(cfg.city)}</div>
+          </div>
+        </div>
+
+        <!-- Inner Content -->
+        <div class="invite-body">
+          <!-- Capsule Pill Switcher -->
+          <div class="chapter-tabs" role="tablist">
+            <button class="chapter-tab ${isEng ? "active" : ""}" type="button" data-switch="engagement">Engagement - Feb</button>
+            <button class="chapter-tab ${!isEng ? "active" : ""}" type="button" data-switch="marriage">Marriage - May</button>
+          </div>
+
+          ${!isEng ? `
+          <!-- Marriage Only: Muhurtham & Reception Card -->
+          <div class="royal-card muhurtham-card">
+            <h2 class="muhurtham-title">The Muhurtham &amp; Reception</h2>
+            <div class="muhurtham-meta">Karwar Coast, Karnataka &nbsp;|&nbsp; May 2027</div>
+            <div class="muhurtham-desc">Maithili Traditional Pheras &amp; Konkani Coastline Customs</div>
+          </div>
+          ` : ""}
+
+          <!-- Live Ticking Countdown Card -->
+          <div class="royal-card">
+            <div class="countdown-grid">
+              <div class="cd-tile"><div class="cd-num" id="${cdPrefix}-d">00</div><div class="cd-lbl">Days</div></div>
+              <div class="cd-tile"><div class="cd-num" id="${cdPrefix}-h">00</div><div class="cd-lbl">Hours</div></div>
+              <div class="cd-tile"><div class="cd-num" id="${cdPrefix}-m">00</div><div class="cd-lbl">Mins</div></div>
+              <div class="cd-tile"><div class="cd-num" id="${cdPrefix}-s">00</div><div class="cd-lbl">Secs</div></div>
+            </div>
+            <div class="countdown-caption">Countdown to ${isEng ? "Engagement" : "Wedding"}</div>
+          </div>
+
+          ${isEng ? `
+          <!-- Engagement: Our Story Wide Split Banner -->
+          <div class="split-banner" data-modal="storyModal" role="button" tabindex="0">
+            ${buildImageHTML("ourStory", "Our Story Split Banner", "banner-img", "Our Story Banner (16:9)")}
+            <div class="banner-scrim"></div>
+            <div class="banner-content">
+              <div class="banner-title">Our Story</div>
+              <div class="banner-sub">We met at work… Two different worlds, one shared journey.</div>
+            </div>
+            <span class="frosted-pill left">Adventure &amp; Mountains Lover</span>
+            <span class="frosted-pill right">Relaxed &amp; Content</span>
+          </div>
+
+          <!-- Royal Ceremony Snapshot Card -->
+          <div class="royal-card">
+            <div style="text-align:center;">
+              <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.2em;color:var(--gold-bright);text-transform:uppercase;">Royal Ceremony Snapshot</div>
+              <div style="font-family:var(--font-serif);font-size:20px;font-weight:700;margin-top:2px;">An Evening of Royal Betrothal</div>
+            </div>
+            <div class="snapshot-grid">
+              <div class="snapshot-item">
+                <div class="snapshot-lbl">Venue</div>
+                <div class="snapshot-val">${escapeHtml(cfg.venueName)}</div>
+              </div>
+              <div class="snapshot-item">
+                <div class="snapshot-lbl">Timing</div>
+                <div class="snapshot-val">6:00 PM Onwards · Placeholder</div>
+              </div>
+              <div class="snapshot-item" style="grid-column:span 2;">
+                <div class="snapshot-lbl">Royal Attire Note</div>
+                <div class="snapshot-val">${escapeHtml(cfg.attire)} — Heritage elegance encouraged</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Button Action Bar (Engagement) -->
+          <div class="action-bar">
+            <button class="btn-primary-gold" type="button" data-rsvp="engagement">RSVP For Engagement</button>
+            <button class="btn-outline-gold" type="button" data-venue="engagement">View Venue &amp; Map</button>
+            <button class="btn-outline-gold" type="button" data-calendar="engagement">Add To Calendar</button>
+          </div>
+          ` : `
+          <!-- Marriage: Cultural Blend Wide Split Banner -->
+          <div class="split-banner" data-modal="heritageModal" role="button" tabindex="0">
+            ${buildImageHTML("culturalBlend", "Cultural Blend Split Banner", "banner-img", "Cultural Blend Banner (16:9)")}
+            <div class="banner-scrim"></div>
+            <div class="banner-content">
+              <div class="banner-title">Cultural Blend</div>
+              <div class="banner-sub">Maithili Kohbar Meets Konkani Coastal Zari</div>
+            </div>
+          </div>
+
+          <!-- Interactive 5-Node Rituals & Festivities Timeline -->
+          <div class="royal-card" id="ritualsCard">
+            <div style="text-align:center;">
+              <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.2em;color:var(--gold-bright);text-transform:uppercase;">Five Sacred Moments</div>
+              <div style="font-family:var(--font-serif);font-size:21px;font-weight:700;margin-top:2px;">Rituals &amp; Festivities</div>
+            </div>
+            <div class="timeline-rail">
+              ${SITE_CONFIG.rituals.map(r => `
+                <button class="timeline-node ${r.id === state.activeRitual ? "active" : ""}" type="button" data-ritual="${r.id}">
+                  <span class="node-dot"></span>
+                  <span class="node-label">${r.label}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="ritual-detail">
+              <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.15em;color:var(--gold-bright);text-transform:uppercase;">${activeRitualObj.time}</div>
+              <div style="font-family:var(--font-serif);font-size:19px;font-weight:700;margin-top:2px;">${activeRitualObj.title}</div>
+              <p style="font-family:var(--font-serif);font-size:14.5px;color:var(--champagne);margin-top:4px;line-height:1.4;">${activeRitualObj.desc}</p>
+              <div style="font-size:10.5px;color:var(--gold-bright);margin-top:6px;">Dress Code Hint: ${activeRitualObj.dress}</div>
+            </div>
+          </div>
+
+          <!-- Subtle Reserved Gallery Pill -->
+          <div class="reserved-pill">
+            <span>✦</span> Royal Gallery — Reserved for Post-Celebration Highlights
+          </div>
+
+          <!-- 3-Button Action Bar (Marriage) -->
+          <div class="action-bar">
+            <button class="btn-primary-gold" type="button" data-rsvp="marriage">RSVP For Marriage</button>
+            <button class="btn-outline-gold" type="button" data-venue="marriage">Karwar Venue Guide</button>
+            <button class="btn-outline-gold" type="button" data-modal="blessingsModal">Send Blessings</button>
+          </div>
+          `}
+        </div>
+      </article>
+      `;
+    }
+
+    /* ============================================================
+       RENDER STAGE
+    ============================================================ */
+    function renderStage() {
+      const stage = document.getElementById("stage");
+      const isCompare = state.viewMode === "compare" && window.innerWidth >= 920;
+
+      if (isCompare) {
+        stage.classList.add("compare-mode");
+        stage.innerHTML = buildInviteCard("engagement") + buildInviteCard("marriage");
+      } else {
+        stage.classList.remove("compare-mode");
+        stage.innerHTML = buildInviteCard(state.chapter);
+      }
+
+      document.getElementById("studioFab").style.display = SITE_CONFIG.showStudioButton ? "inline-flex" : "none";
+      updateCountdowns();
+      bindStageEvents();
+    }
+
+    function bindStageEvents() {
+      document.querySelectorAll("[data-switch]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-switch");
+          state.chapter = target;
+          state.viewMode = "guest";
+          window.location.hash = target;
+          syncViewSwitcherUI();
+          renderStage();
+        });
+      });
+
+      document.querySelectorAll("[data-action='menu']").forEach(btn => {
+        btn.addEventListener("click", () => openOverlay("navDrawerOverlay"));
+      });
+
+      document.querySelectorAll("[data-action='audio']").forEach(btn => {
+        btn.addEventListener("click", toggleAudio);
+      });
+
+      document.querySelectorAll("[data-modal]").forEach(el => {
+        el.addEventListener("click", e => {
+          if (e.target.closest("[data-upload-slot]")) return;
+          openOverlay(el.getAttribute("data-modal"));
+        });
+      });
+
+      document.querySelectorAll("[data-ritual]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeRitual = btn.getAttribute("data-ritual");
+          renderStage();
+        });
+      });
+
+      document.querySelectorAll("[data-rsvp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ev = btn.getAttribute("data-rsvp");
+          document.getElementById("rsvpEvent").value = ev;
+          document.getElementById("rsvpForm").style.display = "block";
+          document.getElementById("rsvpSuccess").style.display = "none";
+          openOverlay("rsvpModal");
+        });
+      });
+
+      document.querySelectorAll("[data-venue]").forEach(btn => {
+        btn.addEventListener("click", () => openVenueModal(btn.getAttribute("data-venue")));
+      });
+
+      document.querySelectorAll("[data-calendar]").forEach(btn => {
+        btn.addEventListener("click", () => downloadICS(btn.getAttribute("data-calendar")));
+      });
+
+      document.querySelectorAll("[data-upload-slot]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          state.uploadTargetSlot = btn.getAttribute("data-upload-slot");
+          document.getElementById("artFileInput").click();
+        });
+      });
+    }
+
+    /* ============================================================
+       COUNTDOWNS (BOTH ENGAGEMENT & MARRIAGE)
+    ============================================================ */
+    function updateOneCountdown(prefix, iso) {
+      const target = new Date(iso).getTime();
+      let diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+      const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+      const m = Math.floor(diff / 60000); diff -= m * 60000;
+      const s = Math.floor(diff / 1000);
+      const set = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(v).padStart(2, "0");
+      };
+      set(`${prefix}-d`, d);
+      set(`${prefix}-h`, h);
+      set(`${prefix}-m`, m);
+      set(`${prefix}-s`, s);
+    }
+
+    function updateCountdowns() {
+      updateOneCountdown("eng", SITE_CONFIG.engagement.dateISO);
+      updateOneCountdown("mar", SITE_CONFIG.marriage.dateISO);
+    }
+
+    /* ============================================================
+       MODALS, .ICS CALENDAR, BLESSINGS & AUDIO CHIME
+    ============================================================ */
+    function openOverlay(id) {
+      document.getElementById(id).classList.add("open");
+      if (id === "blessingsModal") renderBlessings();
+      if (id === "studioOverlay") syncStudioInputs();
+    }
+    function closeOverlay(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openVenueModal(chapter) {
+      const cfg = chapter === "engagement" ? SITE_CONFIG.engagement : SITE_CONFIG.marriage;
+      document.getElementById("venueModalEyebrow").textContent = chapter === "engagement" ? "Engagement Venue Guide" : "Karwar Venue & Travel Guide";
+      document.getElementById("venueModalTitle").textContent = cfg.venueName;
+      document.getElementById("venueModalAddress").textContent = cfg.venueAddress;
+      document.getElementById("venueModalTravel").textContent = cfg.travelNote;
+      document.getElementById("venueMapLinkBtn").onclick = () => window.open(cfg.mapUrl, "_blank");
+      openOverlay("venueModal");
+    }
+
+    function downloadICS(chapter) {
+      const cfg = chapter === "engagement" ? SITE_CONFIG.engagement : SITE_CONFIG.marriage;
+      const start = new Date(cfg.dateISO);
+      const end = new Date(start.getTime() + (chapter === "engagement" ? 4 : 8) * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//TheRoyalUnion//BiharKarwar//EN",
+        "BEGIN:VEVENT",
+        `UID:${chapter}-2027@royalunion.invite`,
+        `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${SITE_CONFIG.coupleNames} — ${chapter === "engagement" ? "Engagement" : "Royal Wedding"}`,
+        `LOCATION:${cfg.venueName}, ${cfg.city}`,
+        "DESCRIPTION:Maithili & Konkani Heritage Celebration",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${chapter}-royal-union-2027.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Calendar file downloaded (${chapter}.ics)`);
+    }
+
+    function renderBlessings() {
+      const list = document.getElementById("blessingsList");
+      list.innerHTML = state.blessings.map(b => `
+        <div class="blessing-item">
+          <div class="blessing-quote">“${escapeHtml(b.message)}”</div>
+          <div class="blessing-author">— ${escapeHtml(b.name)}</div>
+        </div>
+      `).join("");
+    }
+
+    let audioCtx = null;
+    function toggleAudio() {
+      state.audioOn = !state.audioOn;
+      if (state.audioOn) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.14);
+            gain.gain.setValueAtTime(0.001, now + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.04, now + i * 0.14 + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 2.0);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.14);
+            osc.stop(now + i * 0.14 + 2.1);
+          });
+        } catch (e) {}
+        showToast("Royal chime enabled");
+      } else {
+        showToast("Royal chime muted");
+      }
+      renderStage();
+    }
+
+    /* ============================================================
+       HOST STUDIO: LIVE EDIT, COPY CONFIG & EXPORT HTML
+    ============================================================ */
+    function syncStudioInputs() {
+      document.getElementById("studioNames").value = SITE_CONFIG.coupleNames;
+      document.getElementById("studioDefaultChapter").value = SITE_CONFIG.defaultChapter;
+      document.getElementById("studioEngCity").value = SITE_CONFIG.engagement.city;
+      document.getElementById("studioMarCity").value = SITE_CONFIG.marriage.city;
+    }
+
+    function applyStudioChanges() {
+      SITE_CONFIG.coupleNames = document.getElementById("studioNames").value.trim() || SITE_CONFIG.coupleNames;
+      SITE_CONFIG.defaultChapter = document.getElementById("studioDefaultChapter").value;
+      SITE_CONFIG.engagement.city = document.getElementById("studioEngCity").value.trim() || SITE_CONFIG.engagement.city;
+      SITE_CONFIG.marriage.city = document.getElementById("studioMarCity").value.trim() || SITE_CONFIG.marriage.city;
+      renderStage();
+      showToast("Live preview updated!");
+    }
+
+    function copyText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Ready to copy!");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function syncViewSwitcherUI() {
+      document.querySelectorAll(".switcher-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-viewmode") === state.viewMode);
+      });
+    }
+
+    function spawnBokeh() {
+      const layer = document.getElementById("bokehLayer");
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement("span");
+        dot.className = "bokeh-dot";
+        const size = 10 + Math.random() * 26;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${15 + Math.random() * 82}%`;
+        dot.style.animationDuration = `${7 + Math.random() * 8}s`;
+        dot.style.animationDelay = `${Math.random() * 6}s`;
+        layer.appendChild(dot);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    /* ============================================================
+       INITIALIZE APP
+    ============================================================ */
+    window.addEventListener("load", () => {
+      spawnBokeh();
+      renderStage();
+      setInterval(updateCountdowns, 1000);
+
+      // Desktop View Switcher
+      document.querySelectorAll(".switcher-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.viewMode = btn.getAttribute("data-viewmode");
+          syncViewSwitcherUI();
+          renderStage();
+        });
+      });
+
+      // Hash change support
+      window.addEventListener("hashchange", () => {
+        const h = (window.location.hash || "").replace("#", "").toLowerCase();
+        if (h === "engagement" || h === "marriage") {
+          state.chapter = h;
+          renderStage();
+        }
+      });
+
+      // Overlay close buttons & backdrop clicks
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => closeOverlay(btn.getAttribute("data-close")));
+      });
+      document.querySelectorAll(".overlay").forEach(ov => {
+        ov.addEventListener("click", e => {
+          if (e.target === ov) ov.classList.remove("open");
+        });
+      });
+
+      // Nav Drawer controls
+      document.getElementById("closeNavBtn").addEventListener("click", () => closeOverlay("navDrawerOverlay"));
+      document.querySelectorAll("#navDrawerOverlay .nav-link[data-nav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-nav");
+          closeOverlay("navDrawerOverlay");
+          if (target === "rituals") {
+            state.chapter = "marriage";
+            window.location.hash = "marriage";
+            renderStage();
+            setTimeout(() => {
+              const el = document.getElementById("ritualsCard");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }, 120);
+          } else {
+            state.chapter = target;
+            state.viewMode = "guest";
+            window.location.hash = target;
+            syncViewSwitcherUI();
+            renderStage();
+          }
+        });
+      });
+      document.querySelectorAll("#navDrawerOverlay .nav-link[data-modal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          closeOverlay("navDrawerOverlay");
+          openOverlay(btn.getAttribute("data-modal"));
+        });
+      });
+      document.getElementById("copyLinkNavBtn").addEventListener("click", () => {
+        copyText(`${window.location.href.split("#")[0]}#${state.chapter}`, "Share link copied!");
+        closeOverlay("navDrawerOverlay");
+      });
+      document.getElementById("openStudioNavBtn").addEventListener("click", () => {
+        closeOverlay("navDrawerOverlay");
+        openOverlay("studioOverlay");
+      });
+
+      // Studio controls
+      document.getElementById("studioFab").addEventListener("click", () => openOverlay("studioOverlay"));
+      document.getElementById("closeStudioBtn").addEventListener("click", () => closeOverlay("studioOverlay"));
+      document.getElementById("applyStudioBtn").addEventListener("click", applyStudioChanges);
+      document.getElementById("copyConfigBtn").addEventListener("click", () => {
+        copyText(`const SITE_CONFIG = ${JSON.stringify(SITE_CONFIG, null, 2)};`, "SITE_CONFIG snippet copied!");
+      });
+      document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+        const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Exported index.html!");
+      });
+
+      // Local PNG upload handler via FileReader
+      document.getElementById("artFileInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !state.uploadTargetSlot) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.sessionImages[state.uploadTargetSlot] = ev.target.result;
+          renderStage();
+          showToast(`Loaded ${state.uploadTargetSlot} preview!`);
+        };
+        reader.readAsDataURL(file);
+        e.target.value = "";
+      });
+
+      // RSVP form submit
+      document.getElementById("rsvpForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("rsvpName").value.trim();
+        const status = document.getElementById("rsvpStatus").value;
+        const count = document.getElementById("rsvpCount").value;
+        document.getElementById("rsvpForm").style.display = "none";
+        document.getElementById("rsvpSuccess").style.display = "block";
+        document.getElementById("rsvpSuccessMsg").textContent =
+          `Thank you, ${name}. Your response (${status}, ${count}) has been recorded for this demo.`;
+        showToast("Royal RSVP confirmed!");
+      });
+
+      // Blessings form submit
+      document.getElementById("blessingForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("blessingName").value.trim();
+        const message = document.getElementById("blessingMsg").value.trim();
+        if (!name || !message) return;
+        state.blessings.unshift({ name, message });
+        localStorage.setItem("royal_union_blessings", JSON.stringify(state.blessings));
+        e.target.reset();
+        renderBlessings();
+        showToast("Blessing inscribed in ledger!");
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth < 920 && state.viewMode === "compare") {
+          renderStage();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
