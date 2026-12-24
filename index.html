@@ -1973,8 +1973,14 @@
       toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]));
+function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&" + "amp;",
+        "<": "&" + "lt;",
+        ">": "&" + "gt;",
+        '"': "&" + "quot;",
+        "'": "&" + "#39;"
+      }[m]));
     }
 
     /* ============================================================
