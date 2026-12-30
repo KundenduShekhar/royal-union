@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Royal Union — Bihar × Karwar (Maithili & Konkani Heritage)</title>
+  <title>The Royal Union — Bihar × Karwar (Maithili &amp; Konkani Heritage)</title>
   <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -283,7 +283,7 @@
       .heritage-badge { font-size: 7px; letter-spacing: 0.05em; padding: 3px 6px; }
     }
 
-    /* Hero Banner (3:2 aspect) with Container Query Sizing */
+    /* Hero Banner (3:2 aspect) with Container Query Sizing & Video Support */
     .hero-wrap {
       position: relative;
       width: 100%;
@@ -298,13 +298,21 @@
       object-fit: cover;
       display: block;
     }
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: transparent;
+      pointer-events: none;
+      display: block;
+    }
     /* Ornate Gold Corner Filigree */
     .corner-curl {
       position: absolute;
       width: 58px;
       height: 58px;
       pointer-events: none;
-      z-index: 4;
+      z-index: 5;
       opacity: 0.92;
     }
     .corner-curl.tl { top: 8px; left: 8px; }
@@ -315,19 +323,20 @@
       inset: 0;
       background: linear-gradient(180deg, rgba(28, 5, 9, 0.24) 0%, rgba(28, 5, 9, 0.08) 34%, rgba(44, 6, 12, 0.72) 72%, rgba(44, 6, 12, 0.97) 100%);
       pointer-events: none;
-      z-index: 2;
+      z-index: 4;
     }
     .hero-overlay {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 24px;
-      z-index: 5;
+      z-index: 6;
       text-align: center;
       padding: 0 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      pointer-events: none;
     }
     .hero-welcome {
       font-family: var(--font-display);
@@ -650,6 +659,90 @@
     }
     .frosted-pill.left { left: 10px; }
     .frosted-pill.right { right: 10px; }
+
+    /* Option 1: Dedicated Ring Exchange Crossfade Card (Engagement Tab) */
+    .ring-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(216, 178, 94, 0.48);
+      overflow: hidden;
+      background: #240409;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .ring-stage-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(128, 28, 42, 0.6) 0%, #240409 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      pointer-events: none;
+    }
+    .ring-stage-fallback span {
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      letter-spacing: 0.18em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .ring-vid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: transparent;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+    .ring-vid.is-prev {
+      opacity: 1;
+      z-index: 1;
+    }
+    .ring-vid.is-active {
+      opacity: 1;
+      z-index: 2;
+    }
+    .ring-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(24, 4, 8, 0.72);
+      border: 1px solid var(--border-gold-soft);
+    }
+    .ring-pill {
+      border: none;
+      background: transparent;
+      color: var(--champagne);
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .ring-pill.active {
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+      box-shadow: 0 3px 10px rgba(217, 170, 70, 0.32);
+    }
 
     /* Ceremony Snapshot List */
     .snapshot-grid {
@@ -1148,7 +1241,8 @@
           <button class="nav-link" data-nav="marriage">Marriage · 17 May 2027</button>
           <button class="nav-link" data-modal="storyModal">Our Story</button>
           <button class="nav-link" data-modal="heritageModal">Cultural Blend</button>
-          <button class="nav-link" data-nav="rituals">Rituals & Festivities</button>
+          <button class="nav-link" data-nav="ring">The Ring Exchange</button>
+          <button class="nav-link" data-nav="rituals">Rituals &amp; Festivities</button>
           <button class="nav-link" data-modal="rsvpModal">Royal RSVP</button>
           <button class="nav-link" data-modal="venueModal">Venue Guide</button>
           <button class="nav-link" data-modal="blessingsModal">Blessings Ledger</button>
@@ -1327,7 +1421,7 @@
   <div class="overlay" id="venueModal">
     <div class="modal-card">
       <button class="close-btn" data-close="venueModal" type="button">✕</button>
-      <div class="modal-eyebrow" id="venueModalEyebrow">Venue & Travel Guide</div>
+      <div class="modal-eyebrow" id="venueModalEyebrow">Venue &amp; Travel Guide</div>
       <h3 class="modal-title" id="venueModalTitle">Venue Details</h3>
       <p class="modal-text" id="venueModalAddress"></p>
       <p class="modal-text" id="venueModalTravel" style="font-size:14.5px;color:var(--champagne-muted);"></p>
@@ -1379,6 +1473,12 @@
         marriageHero: "assets/marriage-hero.png",
         ourStory: "assets/our-story.png",
         culturalBlend: "assets/cultural-blend.png"
+      },
+      videos: {
+        engagementHero: "assets/engagement-hero.mp4",
+        marriageHero: "assets/marriage-hero.mp4",
+        ringA: "assets/ring-a.mp4",
+        ringB: "assets/ring-b.mp4"
       },
       engagement: {
         eyebrow: "THE ENGAGEMENT · 11 FEB 2027 (KARWAR)",
@@ -1453,6 +1553,20 @@
     /* ============================================================
        RUNTIME STATE
     ============================================================ */
+    function loadSavedBlessings() {
+      try {
+        const raw = localStorage.getItem("royal_union_blessings");
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      } catch (e) {}
+      return [
+        {
+          name: "Royal Court",
+          message: "May your union be blessed with serene mornings, grand mountain horizons, and timeless joy."
+        }
+      ];
+    }
+
     const state = {
       chapter: getInitialChapter(),
       viewMode: "guest", // "guest" | "compare"
@@ -1460,12 +1574,9 @@
       sessionImages: {}, // Holds FileReader data URLs uploaded via Host Studio
       uploadTargetSlot: null,
       audioOn: false,
-      blessings: JSON.parse(localStorage.getItem("royal_union_blessings") || "null") || [
-        {
-          name: "Royal Court",
-          message: "May your union be blessed with serene mornings, grand mountain horizons, and timeless joy."
-        }
-      ]
+      activeObservers: [],
+      activeTimers: [],
+      blessings: loadSavedBlessings()
     };
 
     function getInitialChapter() {
@@ -1489,6 +1600,9 @@
 
     const AUDIO_OFF_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>`;
 
+    /* ============================================================
+       SHARED ORNATE SVG ELEMENTS (GEOMETRIC FILIGREE ONLY — NO CARTOONS)
+    ============================================================ */
     const CORNER_CURL_SVG = `
       <svg viewBox="0 0 60 60" fill="none" stroke="#F2D282" stroke-width="1.4" stroke-linecap="round">
         <path d="M4,54 L4,14 Q4,4 14,4 L54,4"/>
@@ -1515,6 +1629,21 @@
           <button class="load-art-btn" type="button" data-upload-slot="${slot}">Load Artwork</button>
         </div>
         <img src="${src}" alt="${alt}" class="${className}" style="position:relative;z-index:2;" onerror="this.style.display='none';" onload="this.style.display='block';" />
+      `;
+    }
+
+    function buildHeroMediaHTML(slot, alt, className, label) {
+      const imgSrc = getImageSrc(slot);
+      const vidSrc = SITE_CONFIG.videos && SITE_CONFIG.videos[slot];
+      const useVideo = Boolean(vidSrc) && !state.sessionImages[slot];
+      return `
+        <div class="art-fallback" data-fallback-for="${slot}">
+          ${LOTUS_FILIGREE_SVG}
+          <div class="art-fallback-label">${label}</div>
+          <button class="load-art-btn" type="button" data-upload-slot="${slot}">Load Artwork</button>
+        </div>
+        <img src="${imgSrc}" alt="${alt}" class="${className}" style="position:absolute;inset:0;z-index:2;" onerror="this.style.display='none';" onload="this.style.display='block';" />
+        ${useVideo ? `<video class="${className} hero-video" src="${vidSrc}" poster="${imgSrc}" autoplay loop muted playsinline webkit-playsinline preload="auto" style="position:absolute;inset:0;z-index:3;" onerror="this.style.display='none';"></video>` : ""}
       `;
     }
 
@@ -1566,9 +1695,9 @@
           </div>
         </header>
 
-        <!-- 3:2 Hero Banner -->
+        <!-- 3:2 Hero Banner (Looping MP4 with PNG Poster Fallback) -->
         <div class="hero-wrap">
-          ${buildImageHTML(isEng ? "engagementHero" : "marriageHero", isEng ? "Royal Engagement Hero" : "Royal Marriage Hero", "hero-img", isEng ? "Engagement Artwork Slot (3:2)" : "Marriage Artwork Slot (3:2)")}
+          ${buildHeroMediaHTML(isEng ? "engagementHero" : "marriageHero", isEng ? "Royal Engagement Hero" : "Royal Marriage Hero", "hero-img", isEng ? "Engagement Artwork Slot (3:2)" : "Marriage Artwork Slot (3:2)")}
           <div class="corner-curl tl">${CORNER_CURL_SVG}</div>
           <div class="corner-curl tr">${CORNER_CURL_SVG}</div>
           <div class="hero-vignette"></div>
@@ -1598,9 +1727,9 @@
           ${!isEng ? `
           <!-- Marriage Only: Muhurtham & Reception Card -->
           <div class="royal-card muhurtham-card">
-            <h2 class="muhurtham-title">The Muhurtham & Reception</h2>
-            <div class="muhurtham-meta">${escapeHtml(cfg.city)}  |  17 May 2027 · 8:00 PM</div>
-            <div class="muhurtham-desc">Maithili Traditional Pheras & Konkani Coastline Customs</div>
+            <h2 class="muhurtham-title">The Muhurtham &amp; Reception</h2>
+            <div class="muhurtham-meta">${escapeHtml(cfg.city)} &nbsp;|&nbsp; 17 May 2027 · 8:00 PM</div>
+            <div class="muhurtham-desc">Maithili Traditional Pheras &amp; Konkani Coastline Customs</div>
           </div>
           ` : ""}
 
@@ -1624,8 +1753,28 @@
               <div class="banner-title">Our Story</div>
               <div class="banner-sub">We met at work… Two different worlds, one shared journey.</div>
             </div>
-            <span class="frosted-pill left">Adventure & Mountains Lover</span>
-            <span class="frosted-pill right">Relaxed & Content</span>
+            <span class="frosted-pill left">Adventure &amp; Mountains Lover</span>
+            <span class="frosted-pill right">Relaxed &amp; Content</span>
+          </div>
+
+          <!-- Engagement: Dedicated Ring Exchange Crossfade Card (Option 1: Ring A → Ring B) -->
+          <div class="royal-card ring-card" id="ringExchangeCard">
+            <div style="text-align:center;">
+              <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.2em;color:var(--gold-bright);text-transform:uppercase;">A Sacred Promise</div>
+              <div style="font-family:var(--font-serif);font-size:20px;font-weight:700;margin-top:2px;">The Ring Exchange</div>
+            </div>
+            <div class="ring-stage" title="Tap to play or switch ring exchange clip">
+              <div class="ring-stage-fallback">
+                ${LOTUS_FILIGREE_SVG}
+                <span>The Ring Exchange (16:9)</span>
+              </div>
+              <video class="ring-vid is-active" data-ring-vid="a" src="${escapeHtml(SITE_CONFIG.videos.ringA)}" poster="${escapeHtml(getImageSrc("engagementHero"))}" muted playsinline webkit-playsinline preload="auto" onerror="this.style.display='none';"></video>
+              <video class="ring-vid" data-ring-vid="b" src="${escapeHtml(SITE_CONFIG.videos.ringB)}" poster="${escapeHtml(getImageSrc("engagementHero"))}" muted playsinline webkit-playsinline preload="auto" onerror="this.style.display='none';"></video>
+            </div>
+            <div class="ring-pills" role="tablist" aria-label="Ring Exchange Clips">
+              <button class="ring-pill active" type="button" data-ring-pick="a">Groom → Bride</button>
+              <button class="ring-pill" type="button" data-ring-pick="b">Bride → Groom</button>
+            </div>
           </div>
 
           <!-- Royal Ceremony Snapshot Card -->
@@ -1653,7 +1802,7 @@
           <!-- 3-Button Action Bar (Engagement) -->
           <div class="action-bar">
             <button class="btn-primary-gold" type="button" data-rsvp="engagement">RSVP For Engagement</button>
-            <button class="btn-outline-gold" type="button" data-venue="engagement">View Venue & Map</button>
+            <button class="btn-outline-gold" type="button" data-venue="engagement">View Venue &amp; Map</button>
             <button class="btn-outline-gold" type="button" data-calendar="engagement">Add To Calendar</button>
           </div>
           ` : `
@@ -1671,7 +1820,7 @@
           <div class="royal-card" id="ritualsCard">
             <div style="text-align:center;">
               <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.2em;color:var(--gold-bright);text-transform:uppercase;">Five Sacred Moments</div>
-              <div style="font-family:var(--font-serif);font-size:21px;font-weight:700;margin-top:2px;">Rituals & Festivities</div>
+              <div style="font-family:var(--font-serif);font-size:21px;font-weight:700;margin-top:2px;">Rituals &amp; Festivities</div>
             </div>
             <div class="timeline-rail">
               ${SITE_CONFIG.rituals.map(r => `
@@ -1707,9 +1856,110 @@
     }
 
     /* ============================================================
+       VIDEO AUTOPLAY & RING EXCHANGE A <-> B CROSSFADE
+    ============================================================ */
+    function cleanupVideos() {
+      state.activeObservers.forEach(io => {
+        try { io.disconnect(); } catch (e) {}
+      });
+      state.activeObservers = [];
+      state.activeTimers.forEach(tid => clearTimeout(tid));
+      state.activeTimers = [];
+    }
+
+    function initVideos() {
+      cleanupVideos();
+
+      // Kick silent hero loops (needed when switching chapters on iOS/Android)
+      document.querySelectorAll(".hero-video").forEach(v => {
+        v.muted = true;
+        v.play().catch(() => {});
+      });
+
+      // Smooth A <-> B crossfade for each Ring Exchange card (supports Compare Both mode)
+      document.querySelectorAll(".ring-card").forEach(card => {
+        const vidA = card.querySelector('[data-ring-vid="a"]');
+        const vidB = card.querySelector('[data-ring-vid="b"]');
+        const ringStage = card.querySelector(".ring-stage");
+        const pills = card.querySelectorAll("[data-ring-pick]");
+        if (!vidA || !vidB) return;
+
+        vidA.muted = true;
+        vidB.muted = true;
+        let current = "a";
+        let cleanupTimer = null;
+        let started = false;
+
+        const playRing = target => {
+          const nextVid = target === "a" ? vidA : vidB;
+          const prevVid = target === "a" ? vidB : vidA;
+          clearTimeout(cleanupTimer);
+
+          if (started && target !== current) {
+            prevVid.classList.remove("is-active");
+            prevVid.classList.add("is-prev");
+            cleanupTimer = setTimeout(() => {
+              prevVid.classList.remove("is-prev");
+              try { prevVid.pause(); } catch (e) {}
+            }, 650);
+            state.activeTimers.push(cleanupTimer);
+          } else {
+            prevVid.classList.remove("is-active", "is-prev");
+            try { prevVid.pause(); } catch (e) {}
+          }
+
+          current = target;
+          started = true;
+          try { nextVid.currentTime = 0; } catch (e) {}
+          nextVid.classList.remove("is-prev");
+          nextVid.classList.add("is-active");
+          nextVid.play().catch(() => {});
+
+          pills.forEach(p => {
+            p.classList.toggle("active", p.getAttribute("data-ring-pick") === target);
+          });
+        };
+
+        vidA.addEventListener("ended", () => playRing("b"));
+        vidB.addEventListener("ended", () => playRing("a"));
+
+        pills.forEach(p => {
+          p.addEventListener("click", () => playRing(p.getAttribute("data-ring-pick")));
+        });
+
+        // Tapping the stage lets Low Power Mode guests start/switch playback on gesture
+        if (ringStage) {
+          ringStage.addEventListener("click", () => {
+            const activeVid = current === "a" ? vidA : vidB;
+            if (activeVid.paused) {
+              activeVid.play().catch(() => {});
+            } else {
+              playRing(current === "a" ? "b" : "a");
+            }
+          });
+        }
+
+        // Start smoothly once guest scrolls down to the Ring Exchange card
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(entries => {
+            if (entries.some(e => e.isIntersecting)) {
+              playRing("a");
+              io.disconnect();
+            }
+          }, { threshold: 0.2 });
+          io.observe(card);
+          state.activeObservers.push(io);
+        } else {
+          playRing("a");
+        }
+      });
+    }
+
+    /* ============================================================
        RENDER STAGE
     ============================================================ */
     function renderStage() {
+      cleanupVideos();
       const stage = document.getElementById("stage");
       const isCompare = state.viewMode === "compare" && window.innerWidth >= 920;
 
@@ -1725,6 +1975,7 @@
       updateCountdowns();
       bindStageEvents();
       requestAnimationFrame(fitHeroNames);
+      initVideos();
     }
 
     function bindStageEvents() {
@@ -1973,7 +2224,7 @@
       toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
     }
 
-function escapeHtml(str) {
+    function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({
         "&": "&" + "amp;",
         "<": "&" + "lt;",
@@ -1984,9 +2235,9 @@ function escapeHtml(str) {
     }
 
     /* ============================================================
-       INITIALIZE APP
+       INITIALIZE APP (DOMContentLoaded so slow fonts/videos never stall render)
     ============================================================ */
-    window.addEventListener("load", () => {
+    function initApp() {
       spawnBokeh();
       renderStage();
       setInterval(updateCountdowns, 1000);
@@ -2040,6 +2291,16 @@ function escapeHtml(str) {
             setTimeout(() => {
               const el = document.getElementById("ritualsCard");
               if (el) el.scrollIntoView({ behavior: "smooth" });
+            }, 120);
+          } else if (target === "ring") {
+            state.chapter = "engagement";
+            state.viewMode = "guest";
+            window.location.hash = "engagement";
+            syncViewSwitcherUI();
+            renderStage();
+            setTimeout(() => {
+              const el = document.getElementById("ringExchangeCard");
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
             }, 120);
           } else {
             state.chapter = target;
@@ -2120,7 +2381,9 @@ function escapeHtml(str) {
         const message = document.getElementById("blessingMsg").value.trim();
         if (!name || !message) return;
         state.blessings.unshift({ name, message });
-        localStorage.setItem("royal_union_blessings", JSON.stringify(state.blessings));
+        try {
+          localStorage.setItem("royal_union_blessings", JSON.stringify(state.blessings));
+        } catch (err) {}
         e.target.reset();
         renderBlessings();
         showToast("Blessing inscribed in ledger!");
@@ -2137,7 +2400,13 @@ function escapeHtml(str) {
       window.addEventListener("orientationchange", () => {
         setTimeout(fitHeroNames, 120);
       });
-    });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
   </script>
   <script src="royal-scroll.js" defer></script>
 </body>
