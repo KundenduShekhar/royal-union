@@ -96,48 +96,6 @@
       .garland-left, .garland-right { display: block; }
     }
 
-    /* Discreet Desktop View Switcher (Guest View / Compare Both) */
-    .desktop-switcher {
-      display: none;
-      position: relative;
-      z-index: 30;
-      padding: 14px 16px 6px;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-    }
-    @media (min-width: 920px) {
-      .desktop-switcher { display: flex; }
-    }
-    .switcher-pill {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(28, 5, 9, 0.85);
-      border: 1px solid var(--border-gold-soft);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-    .switcher-btn {
-      border: none;
-      background: transparent;
-      color: var(--champagne);
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 7px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-    .switcher-btn.active {
-      background: var(--gold-grad);
-      color: var(--gold-text-dark);
-      font-weight: 700;
-      box-shadow: 0 2px 12px rgba(217, 170, 70, 0.4);
-    }
-
     /* Stage Container */
     .stage {
       position: relative;
@@ -147,15 +105,9 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      gap: 28px;
     }
     @media (min-width: 520px) {
-      .stage { padding: 14px 20px 44px; }
-    }
-    .stage.compare-mode {
-      flex-wrap: wrap;
-      max-width: 1020px;
-      margin: 0 auto;
+      .stage { padding: 24px 20px 48px; }
     }
 
     /* Royal Invite Card Container (Mobile-First 450px on Desktop) */
@@ -883,11 +835,307 @@
       border-radius: 12px;
       background: rgba(24, 4, 8, 0.68);
       border: 1px solid rgba(216, 178, 94, 0.35);
-      animation: fadeSoft 0.25s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
-    @keyframes fadeSoft {
-      from { opacity: 0; transform: translateY(4px); }
+    .ritual-detail.is-switching {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    /* ============================================================
+       ON-PAGE BLESSINGS WALL — OPTION 1: SWIPE RIBBON (MARRIAGE)
+    ============================================================ */
+    .bw-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bw-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .bw-count-pill {
+      font-family: var(--font-display);
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(24, 4, 8, 0.72);
+      border: 1px solid var(--border-gold-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .bw-viewall-btn {
+      font-family: var(--font-display);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      background: transparent;
+      border: 1px solid rgba(216, 178, 94, 0.42);
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .bw-viewall-btn:hover {
+      background: rgba(216, 178, 94, 0.16);
+      color: var(--gold-bright);
+      border-color: var(--gold-bright);
+    }
+
+    /* Built-in "First Blessing" Hero Card (Empty State) */
+    .bw-empty-hero {
+      margin-top: 12px;
+      padding: 20px 16px 18px;
+      border-radius: 14px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(128, 28, 42, 0.42) 0%, rgba(26, 4, 8, 0.85) 75%);
+      border: 1px dashed rgba(242, 210, 130, 0.56);
+      box-shadow: inset 0 0 24px rgba(242, 210, 130, 0.06);
+    }
+    .bw-empty-crest {
+      width: 34px;
+      height: 22px;
+      margin: 0 auto 6px;
+      display: block;
+      opacity: 0.9;
+    }
+    .bw-empty-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+    .bw-empty-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: var(--champagne);
+      margin-top: 4px;
+    }
+
+    /* Swipe Ribbon Horizontal Snap Track */
+    .bw-ribbon-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      margin-top: 12px;
+      padding: 2px 2px 6px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .bw-ribbon-track::-webkit-scrollbar { display: none; }
+    .bw-slide {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+      min-height: 126px;
+      padding: 14px 14px 12px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(44, 7, 13, 0.92) 0%, rgba(24, 4, 8, 0.95) 100%);
+      border: 1px solid rgba(216, 178, 94, 0.44);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(245, 218, 138, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .bw-quote-mark {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 0.7;
+      color: var(--gold);
+      opacity: 0.55;
+      margin-bottom: 4px;
+    }
+    .bw-slide-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.42;
+      color: var(--ivory);
+      word-break: break-word;
+    }
+    .bw-slide-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(216, 178, 94, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bw-slide-author {
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .bw-slide-date {
+      font-size: 10px;
+      color: var(--champagne-muted);
+      white-space: nowrap;
+    }
+
+    /* Final "Your Card Goes Here" CTA Slide (Combo B) */
+    .bw-cta-slide {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+      min-height: 126px;
+      padding: 16px 14px;
+      border-radius: 14px;
+      border: 1.2px dashed rgba(242, 210, 130, 0.55);
+      background: rgba(28, 5, 9, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .bw-cta-slide:hover {
+      background: rgba(216, 178, 94, 0.12);
+      border-color: var(--gold-bright);
+    }
+    .bw-cta-plus {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(217, 170, 70, 0.35);
+    }
+    .bw-cta-title {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .bw-cta-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--champagne);
+    }
+
+    /* Ribbon Controls Row */
+    .bw-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .bw-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bw-arrow-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold-soft);
+      background: rgba(24, 4, 8, 0.72);
+      color: var(--gold-bright);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .bw-arrow-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(216, 178, 94, 0.16);
+    }
+    .bw-write-toggle {
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(217, 170, 70, 0.28);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .bw-write-toggle:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    /* Inline Composer & 1-Tap Blessing Starters (Combo C) */
+    .bw-composer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(216, 178, 94, 0.28);
+      animation: fadeSoftIn 0.22s ease;
+    }
+    .bw-composer.open { display: block; }
+    @keyframes fadeSoftIn {
+      from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    .bw-starters-lbl {
+      font-family: var(--font-display);
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      color: var(--champagne-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .bw-starters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .bw-starter-chip {
+      border: 1px solid rgba(216, 178, 94, 0.38);
+      background: rgba(24, 4, 8, 0.68);
+      color: var(--champagne);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .bw-starter-chip:hover {
+      border-color: var(--gold-bright);
+      background: rgba(216, 178, 94, 0.18);
+      color: var(--ivory);
     }
 
     /* Reserved Gallery Pill */
@@ -1442,14 +1690,6 @@
     </g>
   </svg>
 
-  <!-- Discreet Desktop View Switcher (Guest View / Compare Both) -->
-  <div class="desktop-switcher">
-    <div class="switcher-pill" role="tablist" aria-label="View Mode">
-      <button class="switcher-btn active" data-viewmode="guest" type="button">Guest View</button>
-      <button class="switcher-btn" data-viewmode="compare" type="button">Compare Both</button>
-    </div>
-  </div>
-
   <!-- Main Stage -->
   <main class="stage" id="stage"></main>
 
@@ -1473,7 +1713,7 @@
           <button class="nav-link" data-nav="rituals">Rituals &amp; Festivities</button>
           <button class="nav-link" data-modal="rsvpModal">Royal RSVP</button>
           <button class="nav-link" data-modal="venueModal">Venue Guide</button>
-          <button class="nav-link" data-modal="blessingsModal">Blessings Ledger</button>
+          <button class="nav-link" data-nav="blessings">Blessings Wall</button>
           <button class="nav-link" id="copyLinkNavBtn">Copy Share Link</button>
         </nav>
       </div>
@@ -1568,7 +1808,13 @@
         <div style="font-size:28px;color:var(--gold-bright);">✦</div>
         <h4 style="font-family:var(--font-serif);font-size:24px;margin-top:4px;">With Our Warmest Gratitude</h4>
         <p id="rsvpSuccessMsg" class="modal-text" style="font-size:15.5px;"></p>
-        <button class="btn-outline-gold" data-close="rsvpModal" type="button" style="margin-top:16px;padding:10px 24px;">Return to Invite</button>
+        <p style="font-family:var(--font-serif);font-style:italic;font-size:14px;color:var(--champagne-muted);margin-top:8px;">
+          Would you like to leave a warm wish on our Blessings Wall?
+        </p>
+        <div style="display:flex;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-primary-gold" id="postRsvpBlessBtn" type="button" style="flex:1;min-width:150px;padding:11px 14px;">✦ Leave a Blessing</button>
+          <button class="btn-outline-gold" data-close="rsvpModal" type="button" style="flex:1;min-width:130px;padding:11px 14px;">Return to Invite</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1588,23 +1834,29 @@
     </div>
   </div>
 
-  <!-- Blessings Ledger Modal (Live Firestore Sync When Configured) -->
+  <!-- Blessings Wall Full Archive Modal (Opened via "View All") -->
   <div class="overlay" id="blessingsModal">
     <div class="modal-card">
       <button class="close-btn" data-close="blessingsModal" type="button" aria-label="Close">✕</button>
-      <div class="modal-eyebrow">Guest Blessings Ledger</div>
-      <h3 class="modal-title">Inscribe Your Blessings</h3>
+      <div class="modal-eyebrow">Royal Blessings Wall</div>
+      <h3 class="modal-title">All Guest Blessings</h3>
       <p style="font-size:12px;color:var(--champagne);margin-top:4px;line-height:1.45;">
-        Share your warm wishes and blessings for Kundendu &amp; Poorva.
+        Inscribe your warm wishes for Kundendu &amp; Poorva or read every blessing shared so far.
       </p>
-      <form id="blessingForm" style="margin-top:10px;">
-        <div class="form-group">
-          <input class="form-input" id="blessingName" required placeholder="Your Name" />
+      <form id="blessingForm" style="margin-top:12px;">
+        <div class="bw-starters-lbl">Quick 1-Tap Starters (Optional)</div>
+        <div class="bw-starters" data-starter-target="blessingMsg">
+          <button class="bw-starter-chip" type="button" data-starter="Wishing you endless adventures together!">Wishing you endless adventures together</button>
+          <button class="bw-starter-chip" type="button" data-starter="May Mithila &amp; Karwar shine as one in your home.">May Mithila &amp; Karwar shine as one</button>
+          <button class="bw-starter-chip" type="button" data-starter="Warmest blessings for a joyful, timeless life together.">Warmest blessings for a joyful life</button>
+        </div>
+        <div class="form-group" style="margin-top:6px;">
+          <input class="form-input" id="blessingName" required maxlength="80" placeholder="Your Name" />
         </div>
         <div class="form-group">
-          <textarea class="form-textarea" id="blessingMsg" rows="2" required placeholder="Write a royal blessing for the couple..."></textarea>
+          <textarea class="form-textarea" id="blessingMsg" rows="2" required maxlength="450" placeholder="Write a royal blessing for the couple..."></textarea>
         </div>
-        <button class="btn-primary-gold" id="blessingSubmitBtn" type="submit" style="width:100%;margin-top:10px;padding:11px;">Add to Blessings Ledger</button>
+        <button class="btn-primary-gold" id="blessingSubmitBtn" type="submit" style="width:100%;margin-top:10px;padding:11px;">✦ Inscribe Blessing</button>
       </form>
       <div id="blessingsList" style="margin-top:14px;"></div>
     </div>
@@ -1742,37 +1994,37 @@
         {
           id: "haldi",
           label: "Haldi",
-          time: "Day 1 · 10:00 AM (Placeholder)",
+          time: "Day 1 · 16 May · 10:00 AM Onwards",
           title: "Sacred Haldi Ceremony",
-          desc: "Golden turmeric blessings amidst coastal marigolds and joyful songs as both families gather to celebrate."
+          desc: "Golden turmeric blessings amidst bright marigolds and joyful family songs as the wedding celebrations begin."
         },
         {
           id: "mehendi",
           label: "Mehendi",
-          time: "Day 1 · 4:00 PM (Placeholder)",
-          title: "Mehendi & Emerald Bangles",
-          desc: "Intricate henna artistry paired with auspicious green Konkani glass bangles and Maithili folk melodies."
+          time: "Day 1 · 16 May · 6:00 PM Onwards",
+          title: "Mehendi & Sangeet",
+          desc: "Intricate henna artistry woven together with an enchanting evening of music, dance, and warm lantern-lit festivities."
         },
         {
-          id: "sangeet",
-          label: "Sangeet",
-          time: "Day 2 · 7:00 PM (Placeholder)",
-          title: "The Royal Sangeet",
-          desc: "An enchanting evening under warm lanterns where North Indian rhythm greets the grace of the Konkan coast."
+          id: "baraat",
+          label: "Baraat",
+          time: "Day 2 · 17 May · 8:00 PM Departure",
+          title: "The Royal Baraat",
+          desc: "A jubilant wedding procession departing at 8:00 PM toward Tahiti Resort with joyful music, rhythm, and festive fanfare."
         },
         {
           id: "muhurtham",
           label: "Muhurtham",
-          time: "Day 3 · 10:30 AM (Placeholder)",
+          time: "Day 2 · 17 May · 10:00 PM Onwards",
           title: "Sacred Muhurtham & Pheras",
-          desc: "Chumavan, Kashi Yatra, Sindoor Daan, and Saptapadi — uniting both ancestries beneath one sacred mandap."
+          desc: "Chumavan, Kashi Yatra, Sindoor Daan, and Saptapadi — uniting Maithili and Konkani ancestries beneath one sacred mandap."
         },
         {
           id: "feast",
           label: "Royal Feast",
-          time: "Day 3 · 1:00 PM & Evening (Placeholder)",
+          time: "Day 2 · 17 May · 8:00 PM Onwards",
           title: "The Royal Banquet Feast",
-          desc: "A grand celebratory feast curating heritage delicacies from Mithila kitchens alongside coastal Karwar classics."
+          desc: "A grand celebratory dinner curating heritage delicacies from Mithila kitchens alongside coastal Karwar classics, welcoming guests throughout the evening."
         }
       ]
     };
@@ -1780,14 +2032,6 @@
     /* ============================================================
        RUNTIME STATE & LOCAL FALLBACK STORAGE
     ============================================================ */
-    const DEFAULT_BLESSINGS = [
-      {
-        id: "default-1",
-        name: "Royal Court",
-        message: "May your union be blessed with radiant mornings, mountain horizons, and timeless joy."
-      }
-    ];
-
     function readLocal(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -1805,7 +2049,6 @@
 
     const state = {
       chapter: getInitialChapter(),
-      viewMode: "guest", // "guest" | "compare"
       activeRitual: "haldi",
       audioOn: false,
       activeObservers: [],
@@ -1815,8 +2058,10 @@
       hostSearch: "",
       firebaseReady: false,
       fb: null,
+      blessingsComposerOpen: false,
+      lastRsvpName: "",
       rsvps: readLocal("royal_union_rsvps", []),
-      blessings: readLocal("royal_union_blessings", DEFAULT_BLESSINGS)
+      blessings: readLocal("royal_union_blessings", [])
     };
 
     function checkHostMode() {
@@ -1879,8 +2124,17 @@
           state.fb.orderBy("createdAt", "desc")
         );
         state.fb.onSnapshot(bQuery, snap => {
-          const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          state.blessings = items.length ? items : DEFAULT_BLESSINGS;
+          state.blessings = snap.docs.map(d => {
+            const data = d.data();
+            let ts = Date.now();
+            if (data.createdAt && typeof data.createdAt.toMillis === "function") {
+              ts = data.createdAt.toMillis();
+            } else if (typeof data.clientTime === "number") {
+              ts = data.clientTime;
+            }
+            return { id: d.id, ...data, ts };
+          });
+          renderBlessingsWall();
           if (document.getElementById("blessingsModal").classList.contains("open")) {
             renderBlessings();
           }
@@ -1964,6 +2218,7 @@
       }
       state.blessings.unshift({ id: "local-" + Date.now(), name, message, ts: Date.now() });
       writeLocal("royal_union_blessings", state.blessings);
+      renderBlessingsWall();
       renderBlessings();
       return "local";
     }
@@ -2215,10 +2470,48 @@
                 </button>
               `).join("")}
             </div>
-            <div class="ritual-detail">
-              <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.15em;color:var(--gold-bright);text-transform:uppercase;">${activeRitualObj.time}</div>
-              <div style="font-family:var(--font-serif);font-size:19px;font-weight:700;margin-top:2px;">${activeRitualObj.title}</div>
-              <p style="font-family:var(--font-serif);font-size:14.5px;color:#F4E0BC;margin-top:4px;line-height:1.45;">${activeRitualObj.desc}</p>
+            <div class="ritual-detail" id="ritualDetail">
+              <div id="ritualDetailTime" style="font-family:var(--font-display);font-size:9px;letter-spacing:0.15em;color:var(--gold-bright);text-transform:uppercase;">${escapeHtml(activeRitualObj.time)}</div>
+              <div id="ritualDetailTitle" style="font-family:var(--font-serif);font-size:19px;font-weight:700;margin-top:2px;">${escapeHtml(activeRitualObj.title)}</div>
+              <p id="ritualDetailDesc" style="font-family:var(--font-serif);font-size:14.5px;color:#F4E0BC;margin-top:4px;line-height:1.45;">${escapeHtml(activeRitualObj.desc)}</p>
+            </div>
+          </div>
+
+          <!-- Marriage: On-Page Blessings Wall (Option 1: Swipe Ribbon + First Blessing Hero + Inline Starters) -->
+          <div class="royal-card" id="blessingsWallCard">
+            <div class="bw-header">
+              <div>
+                <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.2em;color:var(--gold-bright);text-transform:uppercase;">Warm Wishes</div>
+                <div style="font-family:var(--font-serif);font-size:21px;font-weight:700;margin-top:2px;line-height:1.1;">Blessings Wall</div>
+              </div>
+              <div class="bw-header-right">
+                <span class="bw-count-pill" id="bwCountPill">0 Blessings</span>
+                <button class="bw-viewall-btn" id="bwViewAllBtn" type="button">View All</button>
+              </div>
+            </div>
+
+            <div id="blessingsWallContent"></div>
+
+            <!-- Collapsible Inline Blessing Composer with 1-Tap Starters -->
+            <div class="bw-composer ${state.blessingsComposerOpen ? "open" : ""}" id="bwInlineComposer">
+              <form id="bwInlineForm">
+                <div class="bw-starters-lbl">Quick 1-Tap Starters (Optional)</div>
+                <div class="bw-starters" data-starter-target="bwInlineMsg">
+                  <button class="bw-starter-chip" type="button" data-starter="Wishing you endless adventures together!">Wishing you endless adventures together</button>
+                  <button class="bw-starter-chip" type="button" data-starter="May Mithila &amp; Karwar shine as one in your home.">May Mithila &amp; Karwar shine as one</button>
+                  <button class="bw-starter-chip" type="button" data-starter="Warmest blessings for a joyful, timeless life together.">Warmest blessings for a joyful life</button>
+                </div>
+                <div class="form-group" style="margin-top:6px;">
+                  <input class="form-input" id="bwInlineName" required maxlength="80" placeholder="Your Name" />
+                </div>
+                <div class="form-group" style="margin-top:8px;">
+                  <textarea class="form-textarea" id="bwInlineMsg" rows="2" required maxlength="450" placeholder="Inscribe a blessing for Kundendu &amp; Poorva..."></textarea>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                  <button class="btn-primary-gold" id="bwInlineSubmitBtn" type="submit" style="flex:1;padding:10px;">✦ Inscribe Blessing</button>
+                  <button class="btn-outline-gold" id="bwInlineCancelBtn" type="button" style="flex:0.45;padding:10px;">Cancel</button>
+                </div>
+              </form>
             </div>
           </div>
 
@@ -2231,7 +2524,7 @@
           <div class="action-bar">
             <button class="btn-primary-gold" type="button" data-rsvp="marriage">RSVP For Marriage</button>
             <button class="btn-outline-gold" type="button" data-venue="marriage">${escapeHtml(cfg.shortCity)} Venue Guide</button>
-            <button class="btn-outline-gold" type="button" data-modal="blessingsModal">Send Blessings</button>
+            <button class="btn-outline-gold" type="button" data-action="scroll-bless">Send Blessings</button>
           </div>
           `}
         </div>
@@ -2355,22 +2648,201 @@
     }
 
     /* ============================================================
+       SEAMLESS RITUAL TRANSITION (NO STAGE RELOAD OR VIDEO RESTART)
+    ============================================================ */
+    let ritualFadeTimer = null;
+    function selectRitual(ritualId) {
+      if (state.activeRitual === ritualId) return;
+      const obj = SITE_CONFIG.rituals.find(r => r.id === ritualId);
+      if (!obj) return;
+      state.activeRitual = ritualId;
+
+      document.querySelectorAll("#ritualsCard [data-ritual]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-ritual") === ritualId);
+      });
+
+      const detailEl = document.getElementById("ritualDetail");
+      const timeEl = document.getElementById("ritualDetailTime");
+      const titleEl = document.getElementById("ritualDetailTitle");
+      const descEl = document.getElementById("ritualDetailDesc");
+      if (!detailEl || !timeEl || !titleEl || !descEl) return;
+
+      clearTimeout(ritualFadeTimer);
+      detailEl.classList.add("is-switching");
+      ritualFadeTimer = setTimeout(() => {
+        timeEl.textContent = obj.time;
+        titleEl.textContent = obj.title;
+        descEl.textContent = obj.desc;
+        detailEl.classList.remove("is-switching");
+      }, 150);
+    }
+
+    /* ============================================================
+       ON-PAGE BLESSINGS WALL (SWIPE RIBBON + FIRST BLESSING HERO)
+    ============================================================ */
+    const BLESSING_CREST_SVG = `<svg class="bw-empty-crest" viewBox="0 0 40 24" fill="none" aria-hidden="true"><path d="M20,3 C17,9 17,15 20,19 C23,15 23,9 20,3 Z" fill="#F2D282"/><path d="M20,19 C13,17 9,12 7,8 C13,9 17,13 20,19 Z" fill="#D8B25E"/><path d="M20,19 C27,17 31,12 33,8 C27,9 23,13 20,19 Z" fill="#D8B25E"/></svg>`;
+
+    function openInlineBlessingsComposer(prefillName) {
+      state.blessingsComposerOpen = true;
+      const box = document.getElementById("bwInlineComposer");
+      const nameInput = document.getElementById("bwInlineName");
+      const msgInput = document.getElementById("bwInlineMsg");
+      if (box) box.classList.add("open");
+      if (nameInput && prefillName && !nameInput.value.trim()) {
+        nameInput.value = prefillName;
+      }
+      setTimeout(() => {
+        if (nameInput && !nameInput.value.trim()) {
+          nameInput.focus();
+        } else if (msgInput) {
+          msgInput.focus();
+        }
+      }, 80);
+    }
+
+    function jumpToBlessingsWall(openComposer, prefillName) {
+      if (state.chapter !== "marriage") {
+        state.chapter = "marriage";
+        window.location.hash = "marriage";
+        renderStage();
+      }
+      setTimeout(() => {
+        const card = document.getElementById("blessingsWallCard");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (openComposer) openInlineBlessingsComposer(prefillName || state.lastRsvpName);
+      }, 140);
+    }
+
+    function formatBlessingDate(ts) {
+      if (!ts) return "";
+      try {
+        return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function renderBlessingsWall() {
+      const container = document.getElementById("blessingsWallContent");
+      const countPill = document.getElementById("bwCountPill");
+      const viewAllBtn = document.getElementById("bwViewAllBtn");
+      if (!container) return;
+
+      const list = state.blessings;
+      if (countPill) {
+        countPill.textContent = list.length === 1 ? "1 Blessing" : `${list.length} Blessings`;
+      }
+      if (viewAllBtn) {
+        viewAllBtn.style.display = list.length ? "inline-block" : "none";
+      }
+
+      // Built-in "First Blessing" Hero Card when wall has zero entries
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="bw-empty-hero">
+            ${BLESSING_CREST_SVG}
+            <div class="bw-empty-title">Be the First to Bless the Couple</div>
+            <p class="bw-empty-sub">Inscribe the opening wish on Kundendu &amp; Poorva’s royal wall — your words will shine here for every guest to read.</p>
+            <button class="bw-write-toggle" type="button" data-bw-open-composer style="margin-top:12px;padding:9px 16px;">✦ Leave the First Blessing</button>
+          </div>
+        `;
+        const firstBtn = container.querySelector("[data-bw-open-composer]");
+        if (firstBtn) {
+          firstBtn.addEventListener("click", () => openInlineBlessingsComposer(state.lastRsvpName));
+        }
+        return;
+      }
+
+      // Populated Swipe Ribbon + Final "Your Card Goes Here" Slide (Combo B)
+      const slidesHTML = list.map(b => {
+        const dStr = formatBlessingDate(b.ts);
+        return `
+          <div class="bw-slide">
+            <div>
+              <div class="bw-quote-mark">“</div>
+              <div class="bw-slide-text">${escapeHtml(b.message)}</div>
+            </div>
+            <div class="bw-slide-foot">
+              <span class="bw-slide-author">— ${escapeHtml(b.name)}</span>
+              ${dStr ? `<span class="bw-slide-date">${escapeHtml(dStr)}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const ctaSlideHTML = `
+        <button class="bw-cta-slide" type="button" data-bw-open-composer>
+          <span class="bw-cta-plus">+</span>
+          <span class="bw-cta-title">Add Your Blessing</span>
+          <span class="bw-cta-sub">Your warm words belong here</span>
+        </button>
+      `;
+
+      container.innerHTML = `
+        <div class="bw-ribbon-track" id="bwRibbonTrack" aria-label="Guest Blessings Ribbon">
+          ${slidesHTML}
+          ${ctaSlideHTML}
+        </div>
+        <div class="bw-controls">
+          <div class="bw-arrows">
+            <button class="bw-arrow-btn" id="bwPrevBtn" type="button" aria-label="Previous blessing">‹</button>
+            <button class="bw-arrow-btn" id="bwNextBtn" type="button" aria-label="Next blessing">›</button>
+          </div>
+          <button class="bw-write-toggle" type="button" data-bw-toggle-composer>✦ Leave a Blessing</button>
+        </div>
+      `;
+
+      const track = document.getElementById("bwRibbonTrack");
+      const prevBtn = document.getElementById("bwPrevBtn");
+      const nextBtn = document.getElementById("bwNextBtn");
+      if (track && prevBtn && nextBtn) {
+        const step = () => Math.max(220, Math.round(track.clientWidth * 0.85));
+        prevBtn.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+        nextBtn.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+      }
+
+      container.querySelectorAll("[data-bw-open-composer]").forEach(btn => {
+        btn.addEventListener("click", () => openInlineBlessingsComposer(state.lastRsvpName));
+      });
+      container.querySelectorAll("[data-bw-toggle-composer]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const box = document.getElementById("bwInlineComposer");
+          if (!box) return;
+          if (box.classList.contains("open")) {
+            state.blessingsComposerOpen = false;
+            box.classList.remove("open");
+          } else {
+            openInlineBlessingsComposer(state.lastRsvpName);
+          }
+        });
+      });
+    }
+
+    function bindStarterChips(root) {
+      if (!root) return;
+      root.querySelectorAll("[data-starter-target]").forEach(group => {
+        const targetId = group.getAttribute("data-starter-target");
+        group.querySelectorAll("[data-starter]").forEach(chip => {
+          chip.addEventListener("click", () => {
+            const ta = document.getElementById(targetId);
+            if (!ta) return;
+            ta.value = chip.getAttribute("data-starter");
+            ta.focus();
+          });
+        });
+      });
+    }
+
+    /* ============================================================
        RENDER STAGE
     ============================================================ */
     function renderStage() {
       cleanupVideos();
       const stage = document.getElementById("stage");
-      const isCompare = state.viewMode === "compare" && window.innerWidth >= 920;
-
-      if (isCompare) {
-        stage.classList.add("compare-mode");
-        stage.innerHTML = buildInviteCard("engagement") + buildInviteCard("marriage");
-      } else {
-        stage.classList.remove("compare-mode");
-        stage.innerHTML = buildInviteCard(state.chapter);
-      }
+      stage.innerHTML = buildInviteCard(state.chapter);
 
       updateCountdowns();
+      renderBlessingsWall();
       bindStageEvents();
       requestAnimationFrame(fitHeroNames);
       initVideos();
@@ -2380,10 +2852,9 @@
       document.querySelectorAll("[data-switch]").forEach(btn => {
         btn.addEventListener("click", () => {
           const target = btn.getAttribute("data-switch");
+          if (state.chapter === target) return;
           state.chapter = target;
-          state.viewMode = "guest";
           window.location.hash = target;
-          syncViewSwitcherUI();
           renderStage();
         });
       });
@@ -2396,16 +2867,67 @@
         btn.addEventListener("click", toggleAudio);
       });
 
+      document.querySelectorAll("[data-action='scroll-bless']").forEach(btn => {
+        btn.addEventListener("click", () => jumpToBlessingsWall(true, state.lastRsvpName));
+      });
+
       document.querySelectorAll("[data-modal]").forEach(el => {
         el.addEventListener("click", () => openOverlay(el.getAttribute("data-modal")));
       });
 
       document.querySelectorAll("[data-ritual]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.activeRitual = btn.getAttribute("data-ritual");
-          renderStage();
-        });
+        btn.addEventListener("click", () => selectRitual(btn.getAttribute("data-ritual")));
       });
+
+      // Marriage Blessings Wall inline composer & View All modal controls
+      const viewAllBtn = document.getElementById("bwViewAllBtn");
+      if (viewAllBtn) {
+        viewAllBtn.addEventListener("click", () => openOverlay("blessingsModal"));
+      }
+      const wallCard = document.getElementById("blessingsWallCard");
+      if (wallCard) {
+        bindStarterChips(wallCard);
+      }
+      const cancelInlineBtn = document.getElementById("bwInlineCancelBtn");
+      if (cancelInlineBtn) {
+        cancelInlineBtn.addEventListener("click", () => {
+          state.blessingsComposerOpen = false;
+          const box = document.getElementById("bwInlineComposer");
+          if (box) box.classList.remove("open");
+        });
+      }
+      const inlineForm = document.getElementById("bwInlineForm");
+      if (inlineForm) {
+        inlineForm.addEventListener("submit", async e => {
+          e.preventDefault();
+          const nameInput = document.getElementById("bwInlineName");
+          const msgInput = document.getElementById("bwInlineMsg");
+          const btn = document.getElementById("bwInlineSubmitBtn");
+          const name = nameInput.value.trim();
+          const message = msgInput.value.trim();
+          if (!name || !message) return;
+
+          btn.disabled = true;
+          btn.textContent = "Inscribing...";
+          try {
+            await saveBlessingRecord(name, message);
+            inlineForm.reset();
+            state.blessingsComposerOpen = false;
+            const box = document.getElementById("bwInlineComposer");
+            if (box) box.classList.remove("open");
+            showToast("Blessing inscribed on the royal wall!");
+            setTimeout(() => {
+              const track = document.getElementById("bwRibbonTrack");
+              if (track) track.scrollTo({ left: 0, behavior: "smooth" });
+            }, 120);
+          } catch (err) {
+            showToast("Could not save blessing. Please try again.");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "✦ Inscribe Blessing";
+          }
+        });
+      }
 
       document.querySelectorAll("[data-rsvp]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2555,6 +3077,11 @@
 
     function renderBlessings() {
       const list = document.getElementById("blessingsList");
+      if (!list) return;
+      if (!state.blessings.length) {
+        list.innerHTML = `<div style="text-align:center;padding:18px 10px;font-family:var(--font-serif);font-style:italic;font-size:15px;color:var(--champagne-muted);">Be the first to inscribe a blessing for Kundendu &amp; Poorva above.</div>`;
+        return;
+      }
       list.innerHTML = state.blessings.map(b => `
         <div class="blessing-item">
           <div class="blessing-quote">“${escapeHtml(b.message)}”</div>
@@ -2747,12 +3274,6 @@
       document.body.removeChild(ta);
     }
 
-    function syncViewSwitcherUI() {
-      document.querySelectorAll(".switcher-btn").forEach(b => {
-        b.classList.toggle("active", b.getAttribute("data-viewmode") === state.viewMode);
-      });
-    }
-
     function spawnBokeh() {
       const layer = document.getElementById("bokehLayer");
       for (let i = 0; i < 20; i++) {
@@ -2822,13 +3343,15 @@
         ]).then(() => requestAnimationFrame(fitHeroNames));
       }
 
-      document.querySelectorAll(".switcher-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.viewMode = btn.getAttribute("data-viewmode");
-          syncViewSwitcherUI();
-          renderStage();
+      bindStarterChips(document.getElementById("blessingsModal"));
+
+      const postRsvpBlessBtn = document.getElementById("postRsvpBlessBtn");
+      if (postRsvpBlessBtn) {
+        postRsvpBlessBtn.addEventListener("click", () => {
+          closeOverlay("rsvpModal");
+          jumpToBlessingsWall(true, state.lastRsvpName);
         });
-      });
+      }
 
       window.addEventListener("hashchange", () => {
         const h = (window.location.hash || "").replace("#", "").toLowerCase();
@@ -2853,29 +3376,33 @@
           const target = btn.getAttribute("data-nav");
           closeOverlay("navDrawerOverlay");
           if (target === "rituals") {
-            state.chapter = "marriage";
-            window.location.hash = "marriage";
-            renderStage();
+            if (state.chapter !== "marriage") {
+              state.chapter = "marriage";
+              window.location.hash = "marriage";
+              renderStage();
+            }
             setTimeout(() => {
               const el = document.getElementById("ritualsCard");
               if (el) el.scrollIntoView({ behavior: "smooth" });
             }, 120);
+          } else if (target === "blessings") {
+            jumpToBlessingsWall(false);
           } else if (target === "ring") {
-            state.chapter = "engagement";
-            state.viewMode = "guest";
-            window.location.hash = "engagement";
-            syncViewSwitcherUI();
-            renderStage();
+            if (state.chapter !== "engagement") {
+              state.chapter = "engagement";
+              window.location.hash = "engagement";
+              renderStage();
+            }
             setTimeout(() => {
               const el = document.getElementById("ringExchangeCard");
               if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
             }, 120);
           } else {
-            state.chapter = target;
-            state.viewMode = "guest";
-            window.location.hash = target;
-            syncViewSwitcherUI();
-            renderStage();
+            if (state.chapter !== target) {
+              state.chapter = target;
+              window.location.hash = target;
+              renderStage();
+            }
           }
         });
       });
@@ -2908,6 +3435,7 @@
         submitBtn.textContent = "Saving Response...";
         try {
           await saveRsvpRecord({ name, status, guestsNum, guestsLabel, ceremony, note });
+          state.lastRsvpName = name;
           document.getElementById("rsvpForm").style.display = "none";
           document.getElementById("rsvpSuccess").style.display = "block";
           const detailLine = status === "Joyfully Attending"
@@ -2968,13 +3496,7 @@
         showToast("Dashboard refreshed");
       });
 
-      window.addEventListener("resize", () => {
-        if (window.innerWidth < 920 && state.viewMode === "compare") {
-          renderStage();
-        } else {
-          fitHeroNames();
-        }
-      });
+      window.addEventListener("resize", fitHeroNames);
 
       window.addEventListener("orientationchange", () => {
         setTimeout(fitHeroNames, 120);
