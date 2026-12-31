@@ -217,6 +217,16 @@
       border-color: var(--gold-bright);
       background: rgba(216, 178, 94, 0.16);
     }
+    .icon-btn.is-playing {
+      border-color: var(--gold-bright);
+      background: rgba(216, 178, 94, 0.22);
+      box-shadow: 0 0 12px rgba(242, 210, 130, 0.42);
+      animation: audioPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes audioPulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(242, 210, 130, 0.3); }
+      50% { box-shadow: 0 0 15px rgba(242, 210, 130, 0.65); }
+    }
     .heritage-badge {
       font-family: var(--font-display);
       font-size: 8px;
@@ -1072,6 +1082,28 @@
       border-color: var(--gold-bright);
       background: rgba(216, 178, 94, 0.16);
     }
+    .bw-auto-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-soft);
+      background: rgba(24, 4, 8, 0.72);
+      color: var(--champagne);
+      font-family: var(--font-display);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.18s ease;
+    }
+    .bw-auto-btn:hover, .bw-auto-btn.is-active {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      background: rgba(216, 178, 94, 0.14);
+    }
     .bw-write-toggle {
       background: var(--gold-grad);
       color: var(--gold-text-dark);
@@ -1819,13 +1851,20 @@
     </div>
   </div>
 
-  <!-- Venue Guide Modal (Bright, Line-Broken Travel Notes) -->
+  <!-- Venue Guide Modal (Dropdown for Both Venues + Bright Travel Notes) -->
   <div class="overlay" id="venueModal">
     <div class="modal-card">
       <button class="close-btn" data-close="venueModal" type="button" aria-label="Close">✕</button>
       <div class="modal-eyebrow" id="venueModalEyebrow">Venue &amp; Travel Guide</div>
       <h3 class="modal-title" id="venueModalTitle">Venue Details</h3>
-      <p class="modal-text" id="venueModalAddress" style="color:var(--ivory);font-size:17px;"></p>
+      <div class="form-group" style="margin-top:12px;">
+        <label class="form-label" for="venueSelect">Choose Celebration Venue</label>
+        <select class="form-select" id="venueSelect">
+          <option value="engagement">Engagement · Sada Aananda Palace (Karwar)</option>
+          <option value="marriage">Marriage · Tahiti Resort (Begusarai)</option>
+        </select>
+      </div>
+      <p class="modal-text" id="venueModalAddress" style="color:var(--ivory);font-size:17px;margin-top:12px;"></p>
       <div class="venue-travel-list" id="venueModalTravel"></div>
       <div style="display:flex;gap:10px;margin-top:16px;">
         <button class="btn-primary-gold" id="venueMapLinkBtn" type="button" style="flex:1;padding:11px;">Open Google Maps</button>
@@ -1955,6 +1994,10 @@
         ringA: "assets/ring-a.mp4",
         ringB: "assets/ring-b.mp4"
       },
+      audio: {
+        backgroundMusic: "assets/royal-shehnai.mp3",
+        volume: 0.42
+      },
       engagement: {
         eyebrow: "THE ENGAGEMENT · 11 FEB 2027 (KARWAR)",
         plaqueTitle: "ENGAGEMENT CEREMONY · 11 FEB 2027",
@@ -2051,6 +2094,8 @@
       chapter: getInitialChapter(),
       activeRitual: "haldi",
       audioOn: false,
+      userMuted: false,
+      blessingsAutoPlay: true,
       activeObservers: [],
       activeTimers: [],
       isHostMode: checkHostMode(),
@@ -2325,7 +2370,7 @@
           </div>
           <div class="header-actions">
             <button class="icon-btn" type="button" data-action="menu" title="Menu" aria-label="Menu">${MENU_SVG}</button>
-            <button class="icon-btn" type="button" data-action="audio" title="Toggle gentle royal chime" aria-label="Audio toggle">${state.audioOn ? AUDIO_ON_SVG : AUDIO_OFF_SVG}</button>
+            <button class="icon-btn ${state.audioOn ? "is-playing" : ""}" type="button" data-action="audio" title="${state.audioOn ? "Mute royal music" : "Play royal shehnai music"}" aria-label="Toggle background music" aria-pressed="${state.audioOn ? "true" : "false"}">${state.audioOn ? AUDIO_ON_SVG : AUDIO_OFF_SVG}</button>
             <span class="heritage-badge">BEGUSARAI × KARWAR</span>
           </div>
         </header>
@@ -2536,6 +2581,7 @@
        VIDEO AUTOPLAY & RING EXCHANGE A <-> B CROSSFADE
     ============================================================ */
     function cleanupVideos() {
+      stopBlessingsAutoSlide();
       state.activeObservers.forEach(io => {
         try { io.disconnect(); } catch (e) {}
       });
@@ -2722,7 +2768,54 @@
       }
     }
 
+    let bwAutoTimer = null;
+    let bwResumeTimer = null;
+    let bwHoverPaused = false;
+
+    function stopBlessingsAutoSlide() {
+      if (bwAutoTimer) {
+        clearInterval(bwAutoTimer);
+        bwAutoTimer = null;
+      }
+      if (bwResumeTimer) {
+        clearTimeout(bwResumeTimer);
+        bwResumeTimer = null;
+      }
+    }
+
+    function pauseBlessingsTemporarily(ms = 6500) {
+      bwHoverPaused = true;
+      if (bwResumeTimer) clearTimeout(bwResumeTimer);
+      bwResumeTimer = setTimeout(() => {
+        bwHoverPaused = false;
+      }, ms);
+    }
+
+    function startBlessingsAutoSlide() {
+      stopBlessingsAutoSlide();
+      const track = document.getElementById("bwRibbonTrack");
+      if (!track || !state.blessingsAutoPlay || state.blessings.length < 2) return;
+
+      bwAutoTimer = setInterval(() => {
+        if (!state.blessingsAutoPlay || bwHoverPaused || state.blessingsComposerOpen) return;
+        const t = document.getElementById("bwRibbonTrack");
+        if (!t) {
+          stopBlessingsAutoSlide();
+          return;
+        }
+        const atEnd = t.scrollLeft + t.clientWidth >= t.scrollWidth - 18;
+        if (atEnd) {
+          t.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          const firstSlide = t.querySelector(".bw-slide");
+          const stepPx = firstSlide ? firstSlide.offsetWidth + 10 : Math.max(220, Math.round(t.clientWidth * 0.85));
+          t.scrollBy({ left: stepPx, behavior: "smooth" });
+        }
+      }, 4500);
+    }
+
     function renderBlessingsWall() {
+      stopBlessingsAutoSlide();
       const container = document.getElementById("blessingsWallContent");
       const countPill = document.getElementById("bwCountPill");
       const viewAllBtn = document.getElementById("bwViewAllBtn");
@@ -2778,6 +2871,7 @@
         </button>
       `;
 
+      const showAutoBtn = list.length >= 2;
       container.innerHTML = `
         <div class="bw-ribbon-track" id="bwRibbonTrack" aria-label="Guest Blessings Ribbon">
           ${slidesHTML}
@@ -2787,6 +2881,7 @@
           <div class="bw-arrows">
             <button class="bw-arrow-btn" id="bwPrevBtn" type="button" aria-label="Previous blessing">‹</button>
             <button class="bw-arrow-btn" id="bwNextBtn" type="button" aria-label="Next blessing">›</button>
+            ${showAutoBtn ? `<button class="bw-auto-btn ${state.blessingsAutoPlay ? "is-active" : ""}" id="bwAutoBtn" type="button" aria-label="Toggle auto-slide">${state.blessingsAutoPlay ? "❚❚ Auto" : "▶ Auto"}</button>` : ""}
           </div>
           <button class="bw-write-toggle" type="button" data-bw-toggle-composer>✦ Leave a Blessing</button>
         </div>
@@ -2795,10 +2890,43 @@
       const track = document.getElementById("bwRibbonTrack");
       const prevBtn = document.getElementById("bwPrevBtn");
       const nextBtn = document.getElementById("bwNextBtn");
+      const autoBtn = document.getElementById("bwAutoBtn");
       if (track && prevBtn && nextBtn) {
-        const step = () => Math.max(220, Math.round(track.clientWidth * 0.85));
-        prevBtn.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
-        nextBtn.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+        const step = () => {
+          const firstSlide = track.querySelector(".bw-slide");
+          return firstSlide ? firstSlide.offsetWidth + 10 : Math.max(220, Math.round(track.clientWidth * 0.85));
+        };
+        prevBtn.addEventListener("click", () => {
+          pauseBlessingsTemporarily();
+          track.scrollBy({ left: -step(), behavior: "smooth" });
+        });
+        nextBtn.addEventListener("click", () => {
+          pauseBlessingsTemporarily();
+          const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 18;
+          if (atEnd) {
+            track.scrollTo({ left: 0, behavior: "smooth" });
+          } else {
+            track.scrollBy({ left: step(), behavior: "smooth" });
+          }
+        });
+        track.addEventListener("mouseenter", () => { bwHoverPaused = true; });
+        track.addEventListener("mouseleave", () => { bwHoverPaused = false; });
+        track.addEventListener("touchstart", () => pauseBlessingsTemporarily(7500), { passive: true });
+        track.addEventListener("pointerdown", () => pauseBlessingsTemporarily(7500), { passive: true });
+      }
+
+      if (autoBtn) {
+        autoBtn.addEventListener("click", () => {
+          state.blessingsAutoPlay = !state.blessingsAutoPlay;
+          bwHoverPaused = false;
+          autoBtn.classList.toggle("is-active", state.blessingsAutoPlay);
+          autoBtn.textContent = state.blessingsAutoPlay ? "❚❚ Auto" : "▶ Auto";
+          if (state.blessingsAutoPlay) {
+            startBlessingsAutoSlide();
+          } else {
+            stopBlessingsAutoSlide();
+          }
+        });
       }
 
       container.querySelectorAll("[data-bw-open-composer]").forEach(btn => {
@@ -2816,6 +2944,8 @@
           }
         });
       });
+
+      startBlessingsAutoSlide();
     }
 
     function bindStarterChips(root) {
@@ -2978,6 +3108,7 @@
        MODALS, SMART ADD-TO-CALENDAR, BLESSINGS & AUDIO CHIME
     ============================================================ */
     function openOverlay(id) {
+      if (id === "venueModal") populateVenueModal(state.chapter);
       document.getElementById(id).classList.add("open");
       if (id === "blessingsModal") renderBlessings();
       if (id === "hostDashboardOverlay") renderHostDashboard();
@@ -2986,10 +3117,14 @@
       document.getElementById(id).classList.remove("open");
     }
 
-    function openVenueModal(chapter) {
-      const cfg = chapter === "engagement" ? SITE_CONFIG.engagement : SITE_CONFIG.marriage;
+    function populateVenueModal(chapter) {
+      const target = chapter === "marriage" ? "marriage" : "engagement";
+      const cfg = target === "engagement" ? SITE_CONFIG.engagement : SITE_CONFIG.marriage;
+      const selectEl = document.getElementById("venueSelect");
+      if (selectEl) selectEl.value = target;
+
       document.getElementById("venueModalEyebrow").textContent =
-        chapter === "engagement"
+        target === "engagement"
           ? `${cfg.shortCity} Engagement Venue`
           : `${cfg.shortCity} Venue & Travel Guide`;
       document.getElementById("venueModalTitle").textContent = cfg.venueName;
@@ -3005,7 +3140,11 @@
 
       document.getElementById("venueMapLinkBtn").onclick = () =>
         window.open(cfg.mapUrl, "_blank", "noopener,noreferrer");
-      openOverlay("venueModal");
+    }
+
+    function openVenueModal(chapter) {
+      populateVenueModal(chapter);
+      document.getElementById("venueModal").classList.add("open");
     }
 
     function isIOSDevice() {
@@ -3217,32 +3356,139 @@
       showToast("CSV backup exported");
     }
 
-    let audioCtx = null;
-    function toggleAudio() {
-      state.audioOn = !state.audioOn;
-      if (state.audioOn) {
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          const now = audioCtx.currentTime;
-          [523.25, 659.25, 783.99].forEach((freq, i) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now + i * 0.14);
-            gain.gain.setValueAtTime(0.001, now + i * 0.14);
-            gain.gain.exponentialRampToValueAtTime(0.04, now + i * 0.14 + 0.05);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 2.0);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + i * 0.14);
-            osc.stop(now + i * 0.14 + 2.1);
-          });
-        } catch (e) {}
-        showToast("Royal chime enabled");
+    /* ============================================================
+       ROYAL SHEHNAI BACKGROUND MUSIC LOOP (assets/royal-shehnai.mp3)
+       - Continuous loop (your 2-min track already has 3s fade in/out)
+       - Smooth in-place toggle without restarting videos
+       - Starts softly on first guest interaction (unless muted or ?host)
+    ============================================================ */
+    let bgAudio = null;
+    let audioFadeTimer = null;
+
+    function ensureBgAudio() {
+      if (bgAudio) return bgAudio;
+      const srcUrl = (SITE_CONFIG.audio && SITE_CONFIG.audio.backgroundMusic) || "assets/royal-shehnai.mp3";
+      bgAudio = new Audio(srcUrl);
+      bgAudio.loop = true;
+      bgAudio.preload = "auto";
+      bgAudio.volume = 0;
+      bgAudio.setAttribute("playsinline", "");
+      bgAudio.addEventListener("error", () => {
+        state.audioOn = false;
+        syncAudioButtonUI();
+      });
+      return bgAudio;
+    }
+
+    function fadeAudioTo(targetVol, durationMs, onDone) {
+      if (!bgAudio) return;
+      if (audioFadeTimer) clearInterval(audioFadeTimer);
+      const startVol = bgAudio.volume;
+      const steps = Math.max(1, Math.round(durationMs / 40));
+      let step = 0;
+      audioFadeTimer = setInterval(() => {
+        step += 1;
+        const p = Math.min(1, step / steps);
+        bgAudio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * p));
+        if (p >= 1) {
+          clearInterval(audioFadeTimer);
+          audioFadeTimer = null;
+          if (typeof onDone === "function") onDone();
+        }
+      }, 40);
+    }
+
+    function syncAudioButtonUI() {
+      document.querySelectorAll("[data-action='audio']").forEach(btn => {
+        btn.innerHTML = state.audioOn ? AUDIO_ON_SVG : AUDIO_OFF_SVG;
+        btn.classList.toggle("is-playing", state.audioOn);
+        btn.setAttribute("aria-pressed", state.audioOn ? "true" : "false");
+        btn.title = state.audioOn ? "Mute royal music" : "Play royal shehnai music";
+      });
+    }
+
+    function startRoyalMusic(silentToast) {
+      const audio = ensureBgAudio();
+      const targetVol = (SITE_CONFIG.audio && SITE_CONFIG.audio.volume) || 0.42;
+      if (audioFadeTimer) clearInterval(audioFadeTimer);
+      audio.volume = 0.01;
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          state.audioOn = true;
+          state.userMuted = false;
+          syncAudioButtonUI();
+          fadeAudioTo(targetVol, 700);
+          if (!silentToast) showToast("Royal shehnai playing");
+        }).catch(() => {
+          state.audioOn = false;
+          syncAudioButtonUI();
+          if (!silentToast) showToast("Tap again to enable audio");
+        });
       } else {
-        showToast("Royal chime muted");
+        state.audioOn = true;
+        state.userMuted = false;
+        syncAudioButtonUI();
+        fadeAudioTo(targetVol, 700);
+        if (!silentToast) showToast("Royal shehnai playing");
       }
-      renderStage();
+    }
+
+    function stopRoyalMusic(silentToast) {
+      state.audioOn = false;
+      state.userMuted = true;
+      syncAudioButtonUI();
+      if (bgAudio) {
+        fadeAudioTo(0, 450, () => {
+          try { bgAudio.pause(); } catch (e) {}
+        });
+      }
+      if (!silentToast) showToast("Music muted");
+    }
+
+    function toggleAudio() {
+      if (state.audioOn) {
+        stopRoyalMusic(false);
+      } else {
+        startRoyalMusic(false);
+      }
+    }
+
+    function bindFirstGestureMusic() {
+      if (state.isHostMode) return;
+      const unlock = e => {
+        if (state.userMuted || state.audioOn) {
+          cleanupUnlock();
+          return;
+        }
+        // Let direct taps on the header audio button be handled by toggleAudio()
+        if (e && e.target && e.target.closest && e.target.closest("[data-action='audio']")) {
+          cleanupUnlock();
+          return;
+        }
+        startRoyalMusic(true);
+        cleanupUnlock();
+      };
+      const cleanupUnlock = () => {
+        document.removeEventListener("pointerdown", unlock, true);
+        document.removeEventListener("keydown", unlock, true);
+      };
+      document.addEventListener("pointerdown", unlock, true);
+      document.addEventListener("keydown", unlock, true);
+
+      // Pause cleanly if phone locks or user switches tabs; resume softly on return
+      document.addEventListener("visibilitychange", () => {
+        if (!bgAudio) return;
+        if (document.hidden) {
+          if (state.audioOn && !bgAudio.paused) {
+            try { bgAudio.pause(); } catch (e) {}
+          }
+        } else if (state.audioOn && !state.userMuted && bgAudio.paused) {
+          const targetVol = (SITE_CONFIG.audio && SITE_CONFIG.audio.volume) || 0.42;
+          bgAudio.volume = 0.01;
+          bgAudio.play().then(() => fadeAudioTo(targetVol, 500)).catch(() => {});
+        }
+      });
     }
 
     function syncRsvpCountState() {
@@ -3343,7 +3589,13 @@
         ]).then(() => requestAnimationFrame(fitHeroNames));
       }
 
+      bindFirstGestureMusic();
       bindStarterChips(document.getElementById("blessingsModal"));
+
+      const venueSelect = document.getElementById("venueSelect");
+      if (venueSelect) {
+        venueSelect.addEventListener("change", e => populateVenueModal(e.target.value));
+      }
 
       const postRsvpBlessBtn = document.getElementById("postRsvpBlessBtn");
       if (postRsvpBlessBtn) {
