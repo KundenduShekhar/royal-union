@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Royal Union — Begusarai × Karwar (Maithili &amp; Konkani Heritage)</title>
+  <meta name="description" content="Begusarai × Karwar · Engagement (11 Feb 2027) &amp; Marriage (17 May 2027). Tap to open Kundendu &amp; Poorva's royal wedding invitation." />
+
+  <!-- Open Graph / WhatsApp Rich Link Preview (Large Thumbnail) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Royal Union" />
+  <meta property="og:url" content="https://kundendushekhar.github.io/royal-union/" />
+  <meta property="og:title" content="Kundendu &amp; Poorva — The Royal Union" />
+  <meta property="og:description" content="Begusarai × Karwar · Engagement (11 Feb 2027) &amp; Marriage (17 May 2027). Tap to open your royal wedding invitation." />
+  <meta property="og:image" content="https://kundendushekhar.github.io/royal-union/assets/share-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://kundendushekhar.github.io/royal-union/assets/share-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kundendu &amp; Poorva — The Royal Union Wedding Invitation" />
+
+  <!-- Twitter / X & Telegram Large Preview Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kundendu &amp; Poorva — The Royal Union" />
+  <meta name="twitter:description" content="Begusarai × Karwar · Engagement (11 Feb 2027) &amp; Marriage (17 May 2027). Tap to open your royal wedding invitation." />
+  <meta name="twitter:image" content="https://kundendushekhar.github.io/royal-union/assets/share-preview.jpg" />
+
   <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -934,17 +955,23 @@
       margin-top: 4px;
     }
 
-    /* Swipe Ribbon Horizontal Snap Track */
+    /* Swipe Ribbon Horizontal Snap Track (Silky rAF Glide + Gentle Proximity Snap) */
     .bw-ribbon-track {
       display: flex;
       gap: 10px;
       overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
       margin-top: 12px;
       padding: 2px 2px 6px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
+      transition: opacity 0.34s ease;
+    }
+    .bw-ribbon-track.is-gliding {
+      scroll-snap-type: none;
+    }
+    .bw-ribbon-track.is-resetting {
+      opacity: 0.12;
     }
     .bw-ribbon-track::-webkit-scrollbar { display: none; }
     .bw-slide {
@@ -1628,6 +1655,41 @@
       display: inline-flex;
     }
 
+    /* Discreet Audio Unlock Pill (Shown ONLY if browser blocks autoplay on entry) */
+    .audio-prompt-pill {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      transform: translateX(-50%);
+      z-index: 40;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-bright);
+      background: rgba(34, 6, 11, 0.92);
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7), 0 0 18px rgba(216, 178, 94, 0.28);
+      white-space: nowrap;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .audio-prompt-pill.visible {
+      display: inline-flex;
+      animation: audioPulse 2.4s ease-in-out infinite;
+    }
+    .audio-prompt-pill:hover {
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+    }
+
     /* Toast (Supports optional inline fallback action button like Download .ics) */
     .toast {
       position: fixed;
@@ -1954,6 +2016,11 @@
       </div>
     </div>
   </div>
+
+  <!-- Discreet Audio Unlock Pill (Only visible when mobile browser blocks autoplay) -->
+  <button class="audio-prompt-pill" id="audioPromptPill" type="button" aria-label="Enable Royal Shehnai Music">
+    <span aria-hidden="true">♪</span> Tap for Royal Shehnai
+  </button>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite">
@@ -2770,11 +2837,28 @@
 
     let bwAutoTimer = null;
     let bwResumeTimer = null;
+    let bwResetTimer = null;
+    let bwGlideRaf = 0;
     let bwHoverPaused = false;
+    let bwInView = true;
+
+    function cancelBlessingsGlide() {
+      if (bwGlideRaf) {
+        cancelAnimationFrame(bwGlideRaf);
+        bwGlideRaf = 0;
+      }
+      if (bwResetTimer) {
+        clearTimeout(bwResetTimer);
+        bwResetTimer = null;
+      }
+      const t = document.getElementById("bwRibbonTrack");
+      if (t) t.classList.remove("is-gliding", "is-resetting");
+    }
 
     function stopBlessingsAutoSlide() {
+      cancelBlessingsGlide();
       if (bwAutoTimer) {
-        clearInterval(bwAutoTimer);
+        clearTimeout(bwAutoTimer);
         bwAutoTimer = null;
       }
       if (bwResumeTimer) {
@@ -2784,6 +2868,7 @@
     }
 
     function pauseBlessingsTemporarily(ms = 6500) {
+      cancelBlessingsGlide();
       bwHoverPaused = true;
       if (bwResumeTimer) clearTimeout(bwResumeTimer);
       bwResumeTimer = setTimeout(() => {
@@ -2791,27 +2876,129 @@
       }, ms);
     }
 
+    function getRibbonSlideStops(track) {
+      const items = Array.from(track.children);
+      if (!items.length) return [0];
+      const baseLeft = items[0].offsetLeft;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const stops = [];
+      items.forEach(el => {
+        const x = Math.min(maxScroll, Math.max(0, Math.round(el.offsetLeft - baseLeft)));
+        if (!stops.length || x - stops[stops.length - 1] > 12) {
+          stops.push(x);
+        }
+      });
+      return stops;
+    }
+
+    function glideRibbonTo(track, targetLeft, durationMs = 950, onDone) {
+      if (!track) return;
+      cancelBlessingsGlide();
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const dest = Math.min(maxScroll, Math.max(0, targetLeft));
+      const start = track.scrollLeft;
+      const delta = dest - start;
+      if (Math.abs(delta) < 1) {
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+
+      const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        track.scrollLeft = dest;
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+
+      track.classList.add("is-gliding");
+      const startTime = performance.now();
+      const easeInOutCubic = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+      const frame = now => {
+        const t = Math.min(1, (now - startTime) / durationMs);
+        track.scrollLeft = start + delta * easeInOutCubic(t);
+        if (t < 1) {
+          bwGlideRaf = requestAnimationFrame(frame);
+        } else {
+          bwGlideRaf = 0;
+          track.scrollLeft = dest;
+          track.classList.remove("is-gliding");
+          if (typeof onDone === "function") onDone();
+        }
+      };
+      bwGlideRaf = requestAnimationFrame(frame);
+    }
+
+    function softWrapRibbonToStart(track, onDone) {
+      if (!track) return;
+      cancelBlessingsGlide();
+      track.classList.add("is-gliding", "is-resetting");
+      bwResetTimer = setTimeout(() => {
+        track.scrollLeft = 0;
+        requestAnimationFrame(() => {
+          track.classList.remove("is-resetting", "is-gliding");
+          bwResetTimer = null;
+          if (typeof onDone === "function") onDone();
+        });
+      }, 320);
+    }
+
+    function stepRibbonSlide(track, direction, durationMs = 700, useSoftWrap = false, onDone) {
+      if (!track) return;
+      const stops = getRibbonSlideStops(track);
+      const cur = track.scrollLeft;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+
+      if (direction > 0) {
+        const nextStop = stops.find(x => x > cur + 18);
+        if (nextStop === undefined || cur >= maxScroll - 12) {
+          if (useSoftWrap) {
+            softWrapRibbonToStart(track, onDone);
+          } else {
+            glideRibbonTo(track, 0, Math.min(900, durationMs + 160), onDone);
+          }
+        } else {
+          glideRibbonTo(track, nextStop, durationMs, onDone);
+        }
+      } else {
+        let prevStop = 0;
+        for (let i = stops.length - 1; i >= 0; i--) {
+          if (stops[i] < cur - 18) {
+            prevStop = stops[i];
+            break;
+          }
+        }
+        glideRibbonTo(track, prevStop, durationMs, onDone);
+      }
+    }
+
+    function scheduleNextBlessingsGlide(delayMs = 4800) {
+      if (bwAutoTimer) {
+        clearTimeout(bwAutoTimer);
+        bwAutoTimer = null;
+      }
+      if (!state.blessingsAutoPlay || state.blessings.length < 2) return;
+
+      bwAutoTimer = setTimeout(() => {
+        const t = document.getElementById("bwRibbonTrack");
+        if (!t || !state.blessingsAutoPlay || state.blessings.length < 2) {
+          stopBlessingsAutoSlide();
+          return;
+        }
+        if (bwHoverPaused || state.blessingsComposerOpen || !bwInView || document.hidden) {
+          scheduleNextBlessingsGlide(1400);
+          return;
+        }
+        stepRibbonSlide(t, 1, 950, true, () => scheduleNextBlessingsGlide(4800));
+      }, delayMs);
+    }
+
     function startBlessingsAutoSlide() {
       stopBlessingsAutoSlide();
       const track = document.getElementById("bwRibbonTrack");
       if (!track || !state.blessingsAutoPlay || state.blessings.length < 2) return;
-
-      bwAutoTimer = setInterval(() => {
-        if (!state.blessingsAutoPlay || bwHoverPaused || state.blessingsComposerOpen) return;
-        const t = document.getElementById("bwRibbonTrack");
-        if (!t) {
-          stopBlessingsAutoSlide();
-          return;
-        }
-        const atEnd = t.scrollLeft + t.clientWidth >= t.scrollWidth - 18;
-        if (atEnd) {
-          t.scrollTo({ left: 0, behavior: "smooth" });
-        } else {
-          const firstSlide = t.querySelector(".bw-slide");
-          const stepPx = firstSlide ? firstSlide.offsetWidth + 10 : Math.max(220, Math.round(t.clientWidth * 0.85));
-          t.scrollBy({ left: stepPx, behavior: "smooth" });
-        }
-      }, 4500);
+      scheduleNextBlessingsGlide(4200);
     }
 
     function renderBlessingsWall() {
@@ -2892,27 +3079,28 @@
       const nextBtn = document.getElementById("bwNextBtn");
       const autoBtn = document.getElementById("bwAutoBtn");
       if (track && prevBtn && nextBtn) {
-        const step = () => {
-          const firstSlide = track.querySelector(".bw-slide");
-          return firstSlide ? firstSlide.offsetWidth + 10 : Math.max(220, Math.round(track.clientWidth * 0.85));
-        };
         prevBtn.addEventListener("click", () => {
-          pauseBlessingsTemporarily();
-          track.scrollBy({ left: -step(), behavior: "smooth" });
+          pauseBlessingsTemporarily(7000);
+          stepRibbonSlide(track, -1, 680, false);
         });
         nextBtn.addEventListener("click", () => {
-          pauseBlessingsTemporarily();
-          const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 18;
-          if (atEnd) {
-            track.scrollTo({ left: 0, behavior: "smooth" });
-          } else {
-            track.scrollBy({ left: step(), behavior: "smooth" });
-          }
+          pauseBlessingsTemporarily(7000);
+          stepRibbonSlide(track, 1, 680, false);
         });
-        track.addEventListener("mouseenter", () => { bwHoverPaused = true; });
+        track.addEventListener("mouseenter", () => { bwHoverPaused = true; cancelBlessingsGlide(); });
         track.addEventListener("mouseleave", () => { bwHoverPaused = false; });
         track.addEventListener("touchstart", () => pauseBlessingsTemporarily(7500), { passive: true });
         track.addEventListener("pointerdown", () => pauseBlessingsTemporarily(7500), { passive: true });
+        track.addEventListener("wheel", () => pauseBlessingsTemporarily(6500), { passive: true });
+
+        if ("IntersectionObserver" in window) {
+          const wallCard = document.getElementById("blessingsWallCard") || track;
+          const bwIo = new IntersectionObserver(entries => {
+            bwInView = entries.some(e => e.isIntersecting);
+          }, { threshold: 0.25 });
+          bwIo.observe(wallCard);
+          state.activeObservers.push(bwIo);
+        }
       }
 
       if (autoBtn) {
@@ -3048,7 +3236,7 @@
             showToast("Blessing inscribed on the royal wall!");
             setTimeout(() => {
               const track = document.getElementById("bwRibbonTrack");
-              if (track) track.scrollTo({ left: 0, behavior: "smooth" });
+              if (track) glideRibbonTo(track, 0, 620);
             }, 120);
           } catch (err) {
             showToast("Could not save blessing. Please try again.");
@@ -3407,37 +3595,49 @@
       });
     }
 
+    function setAudioPromptVisible(show) {
+      const pill = document.getElementById("audioPromptPill");
+      if (!pill) return;
+      pill.classList.toggle("visible", Boolean(show && !state.audioOn && !state.userMuted && !state.isHostMode));
+    }
+
     function startRoyalMusic(silentToast) {
       const audio = ensureBgAudio();
       const targetVol = (SITE_CONFIG.audio && SITE_CONFIG.audio.volume) || 0.42;
       if (audioFadeTimer) clearInterval(audioFadeTimer);
+      audio.muted = false;
       audio.volume = 0.01;
       const p = audio.play();
       if (p && typeof p.then === "function") {
-        p.then(() => {
+        return p.then(() => {
           state.audioOn = true;
           state.userMuted = false;
           syncAudioButtonUI();
+          setAudioPromptVisible(false);
           fadeAudioTo(targetVol, 700);
           if (!silentToast) showToast("Royal shehnai playing");
+          return true;
         }).catch(() => {
           state.audioOn = false;
           syncAudioButtonUI();
           if (!silentToast) showToast("Tap again to enable audio");
+          return false;
         });
-      } else {
-        state.audioOn = true;
-        state.userMuted = false;
-        syncAudioButtonUI();
-        fadeAudioTo(targetVol, 700);
-        if (!silentToast) showToast("Royal shehnai playing");
       }
+      state.audioOn = true;
+      state.userMuted = false;
+      syncAudioButtonUI();
+      setAudioPromptVisible(false);
+      fadeAudioTo(targetVol, 700);
+      if (!silentToast) showToast("Royal shehnai playing");
+      return Promise.resolve(true);
     }
 
     function stopRoyalMusic(silentToast) {
       state.audioOn = false;
       state.userMuted = true;
       syncAudioButtonUI();
+      setAudioPromptVisible(false);
       if (bgAudio) {
         fadeAudioTo(0, 450, () => {
           try { bgAudio.pause(); } catch (e) {}
@@ -3456,25 +3656,51 @@
 
     function bindFirstGestureMusic() {
       if (state.isHostMode) return;
+
+      const pill = document.getElementById("audioPromptPill");
+      if (pill) {
+        pill.addEventListener("click", e => {
+          e.stopPropagation();
+          startRoyalMusic(false);
+        });
+      }
+
+      const cleanupUnlock = () => {
+        ["click", "touchend", "pointerdown", "keydown"].forEach(ev => {
+          document.removeEventListener(ev, unlock, true);
+        });
+      };
+
       const unlock = e => {
         if (state.userMuted || state.audioOn) {
           cleanupUnlock();
           return;
         }
-        // Let direct taps on the header audio button be handled by toggleAudio()
-        if (e && e.target && e.target.closest && e.target.closest("[data-action='audio']")) {
-          cleanupUnlock();
+        // Let direct taps on the header audio button or prompt pill be handled directly
+        if (e && e.target && e.target.closest && (
+          e.target.closest("[data-action='audio']") ||
+          e.target.closest("#audioPromptPill")
+        )) {
           return;
         }
-        startRoyalMusic(true);
-        cleanupUnlock();
+        startRoyalMusic(true).then(started => {
+          if (started) cleanupUnlock();
+        });
       };
-      const cleanupUnlock = () => {
-        document.removeEventListener("pointerdown", unlock, true);
-        document.removeEventListener("keydown", unlock, true);
-      };
-      document.addEventListener("pointerdown", unlock, true);
-      document.addEventListener("keydown", unlock, true);
+
+      ["click", "touchend", "pointerdown", "keydown"].forEach(ev => {
+        document.addEventListener(ev, unlock, true);
+      });
+
+      // Attempt immediate unmuted autoplay on entry (works on permissive desktop/returning sessions;
+      // if mobile Safari/Chrome blocks autoplay before first tap, shows discreet pill & unlocks on first tap)
+      startRoyalMusic(true).then(started => {
+        if (started) {
+          cleanupUnlock();
+        } else if (!state.userMuted) {
+          setAudioPromptVisible(true);
+        }
+      });
 
       // Pause cleanly if phone locks or user switches tabs; resume softly on return
       document.addEventListener("visibilitychange", () => {
