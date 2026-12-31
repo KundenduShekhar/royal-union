@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Royal Union — Bihar × Karwar (Maithili &amp; Konkani Heritage)</title>
+  <title>The Royal Union — Begusarai × Karwar (Maithili &amp; Konkani Heritage)</title>
   <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -79,7 +79,7 @@
       100% { transform: translateY(-90px) scale(1.15); opacity: 0; }
     }
 
-    /* Decorative Desktop Hanging Marigold & Jasmine Corner Garlands Tested */
+    /* Decorative Desktop Hanging Marigold & Jasmine Corner Garlands */
     .garland-left, .garland-right {
       display: none;
       position: fixed;
@@ -202,45 +202,53 @@
       }
     }
 
-    /* Header Bar — Single Sleek Row Across Phone Widths */
+    /* Header Bar — Single Sleek Row Across Phone Widths (BEGUSARAI × KARWAR + K&P Seal) */
     .invite-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
-      background: rgba(34, 6, 11, 0.55);
+      padding: 10px 13px;
+      background: rgba(34, 6, 11, 0.58);
       border-bottom: 1px solid rgba(216, 178, 94, 0.24);
       gap: 6px;
     }
     .brand-mark {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.09em;
       color: var(--gold-bright);
       text-transform: uppercase;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .brand-crown {
+    .brand-seal {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      width: 24px;
+      height: 24px;
       flex-shrink: 0;
       color: var(--gold-bright);
+      filter: drop-shadow(0 0 6px rgba(242, 210, 130, 0.25));
+    }
+    .brand-seal svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .icon-btn {
-      width: 30px;
-      height: 30px;
+      width: 29px;
+      height: 29px;
       border-radius: 50%;
       border: 1px solid var(--border-gold-soft);
       background: rgba(34, 6, 11, 0.72);
@@ -259,28 +267,31 @@
     }
     .heritage-badge {
       font-family: var(--font-display);
-      font-size: 8.5px;
-      letter-spacing: 0.11em;
+      font-size: 8px;
+      letter-spacing: 0.09em;
       color: var(--gold-bright);
       border: 1px solid var(--border-gold-soft);
       background: rgba(28, 5, 9, 0.65);
-      padding: 5px 8px;
+      padding: 4.5px 7.5px;
       border-radius: 999px;
       white-space: nowrap;
       text-transform: uppercase;
       flex-shrink: 0;
     }
     @media (max-width: 420px) {
-      .invite-header { padding: 10px 11px; gap: 5px; }
-      .brand-mark { font-size: 10.5px; letter-spacing: 0.09em; gap: 5px; }
-      .header-actions { gap: 5px; }
-      .icon-btn { width: 28px; height: 28px; }
-      .heritage-badge { font-size: 7.5px; letter-spacing: 0.08em; padding: 4px 7px; }
+      .invite-header { padding: 9px 10px; gap: 4px; }
+      .brand-mark { font-size: 10px; letter-spacing: 0.07em; gap: 5px; }
+      .brand-seal { width: 22px; height: 22px; }
+      .header-actions { gap: 4px; }
+      .icon-btn { width: 27px; height: 27px; }
+      .heritage-badge { font-size: 7.2px; letter-spacing: 0.06em; padding: 4px 6.5px; }
     }
-    @media (max-width: 345px) {
-      .brand-mark { font-size: 9.5px; letter-spacing: 0.06em; }
-      .icon-btn { width: 26px; height: 26px; }
-      .heritage-badge { font-size: 7px; letter-spacing: 0.05em; padding: 3px 6px; }
+    @media (max-width: 355px) {
+      .invite-header { padding: 8px 8px; }
+      .brand-mark { font-size: 9px; letter-spacing: 0.04em; gap: 4px; }
+      .brand-seal { width: 20px; height: 20px; }
+      .icon-btn { width: 25px; height: 25px; }
+      .heritage-badge { font-size: 6.5px; letter-spacing: 0.04em; padding: 3.5px 5.5px; }
     }
 
     /* Hero Banner (3:2 aspect) with Container Query Sizing & Video Support */
@@ -298,7 +309,7 @@
       object-fit: cover;
       display: block;
     }
-    .hero-video {
+    .hero-video, .banner-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -369,7 +380,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
     }
 
-    /* Royal Velvet & Gold Tapestry Fallback (NO cartoon SVGs!) */
+    /* Royal Velvet & Gold Tapestry Fallback */
     .art-fallback {
       position: absolute;
       inset: 0;
@@ -405,26 +416,6 @@
       color: var(--gold-bright);
       text-transform: uppercase;
       opacity: 0.85;
-      margin-bottom: 7px;
-    }
-    .load-art-btn {
-      position: relative;
-      z-index: 6;
-      border: 1px solid rgba(242, 210, 130, 0.65);
-      background: rgba(30, 4, 8, 0.72);
-      color: var(--gold-bright);
-      font-family: var(--font-display);
-      font-size: 9px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .load-art-btn:hover {
-      background: var(--gold-grad);
-      color: var(--gold-text-dark);
     }
 
     /* Overlapping Scalloped Gold-Bordered Plaque */
@@ -478,7 +469,7 @@
 
     /* Invite Inner Content Padding */
     .invite-body {
-      padding: 16px 16px 20px;
+      padding: 16px 16px 22px;
       display: flex;
       flex-direction: column;
       gap: 15px;
@@ -610,7 +601,7 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(circle at 50% 50%, rgba(36, 5, 10, 0.84) 0%, rgba(36, 5, 10, 0.48) 58%, rgba(36, 5, 10, 0.35) 100%);
-      z-index: 2;
+      z-index: 4;
       pointer-events: none;
     }
     .banner-content {
@@ -622,7 +613,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
+      padding: 16px 16px 26px;
       pointer-events: none;
     }
     .banner-title {
@@ -644,21 +635,31 @@
     }
     .frosted-pill {
       position: absolute;
-      bottom: 10px;
+      bottom: 8px;
       z-index: 6;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(28, 5, 9, 0.72);
+      background: rgba(28, 5, 9, 0.78);
       border: 1px solid rgba(242, 210, 130, 0.52);
       backdrop-filter: blur(6px);
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
       color: var(--ivory);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       pointer-events: none;
+      max-width: 47%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .frosted-pill.left { left: 10px; }
-    .frosted-pill.right { right: 10px; }
+    .frosted-pill.left { left: 8px; }
+    .frosted-pill.right { right: 8px; }
+    @media (max-width: 390px) {
+      .frosted-pill {
+        font-size: 8px;
+        padding: 3.5px 7.5px;
+      }
+    }
 
     /* Option 1: Dedicated Ring Exchange Crossfade Card (Engagement Tab) */
     .ring-stage {
@@ -744,18 +745,21 @@
       box-shadow: 0 3px 10px rgba(217, 170, 70, 0.32);
     }
 
-    /* Ceremony Snapshot List */
+    /* Ceremony Snapshot List (Clean 2-Line Timing + Evening Highlights) */
     .snapshot-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .snapshot-item {
-      padding: 9px 10px;
+      padding: 10px 11px;
       border-radius: 10px;
       background: rgba(26, 4, 8, 0.55);
-      border: 1px solid rgba(216, 178, 94, 0.25);
+      border: 1px solid rgba(216, 178, 94, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .snapshot-lbl {
       font-family: var(--font-display);
@@ -766,10 +770,52 @@
     }
     .snapshot-val {
       font-family: var(--font-serif);
-      font-size: 14px;
+      font-size: 15px;
       color: var(--ivory);
-      margin-top: 2px;
+      margin-top: 3px;
       line-height: 1.25;
+    }
+    .timing-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin-top: 3px;
+    }
+    .timing-date {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ivory);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .timing-hour {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      color: var(--champagne);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .highlights-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 7px;
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ivory);
+    }
+    .highlights-sep {
+      color: var(--gold-bright);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+    @media (max-width: 360px) {
+      .snapshot-item { padding: 9px 9px; }
+      .snapshot-val, .timing-date { font-size: 14px; }
+      .timing-hour { font-size: 12.5px; }
+      .highlights-row { font-size: 14px; }
     }
 
     /* Interactive 5-Node Rituals Timeline */
@@ -888,6 +934,10 @@
       transform: translateY(-1px);
       filter: brightness(1.06);
     }
+    .btn-primary-gold:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
     .btn-outline-gold {
       background: rgba(34, 6, 11, 0.65);
       color: var(--gold-bright);
@@ -906,33 +956,6 @@
     .btn-outline-gold:hover {
       background: rgba(216, 178, 94, 0.16);
       border-color: var(--gold-bright);
-    }
-
-    /* Floating Host Studio Button */
-    .studio-fab {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 45;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, #3A0A12 0%, #240409 100%);
-      color: var(--gold-bright);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 9px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-    .studio-fab:hover {
-      background: var(--gold-grad);
-      color: var(--gold-text-dark);
     }
 
     /* Overlays: Drawer & Modals */
@@ -979,10 +1002,6 @@
       justify-content: space-between;
       box-shadow: -16px 0 40px rgba(0, 0, 0, 0.7);
     }
-    .studio-panel {
-      width: 360px;
-      max-width: 94vw;
-    }
 
     .close-btn {
       position: absolute;
@@ -1015,9 +1034,37 @@
     .modal-text {
       font-family: var(--font-serif);
       font-size: 16px;
-      line-height: 1.5;
-      color: var(--champagne);
+      line-height: 1.52;
+      color: #F4E0BC;
       margin-top: 10px;
+    }
+
+    /* Venue Travel Notes (Bright, Structured, Easy to Scan) */
+    .venue-travel-list {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(24, 4, 8, 0.58);
+      border: 1px solid rgba(216, 178, 94, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .venue-travel-row {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.4;
+      color: var(--ivory);
+    }
+    .venue-travel-lbl {
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1px;
     }
 
     /* Form Controls */
@@ -1035,7 +1082,7 @@
     }
     .form-input, .form-select, .form-textarea {
       width: 100%;
-      background: rgba(22, 3, 7, 0.72);
+      background: rgba(22, 3, 7, 0.76);
       border: 1px solid var(--border-gold-soft);
       border-radius: 10px;
       padding: 9px 11px;
@@ -1046,6 +1093,10 @@
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
       border-color: var(--gold-bright);
+    }
+    .form-select:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     /* Drawer Nav Links */
@@ -1086,8 +1137,9 @@
     .blessing-quote {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--ivory);
+      line-height: 1.4;
     }
     .blessing-author {
       font-family: var(--font-display);
@@ -1095,35 +1147,208 @@
       letter-spacing: 0.14em;
       color: var(--gold-bright);
       text-transform: uppercase;
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
-    /* Studio Upload Slots */
-    .upload-slot {
-      display: flex;
+    /* Private Royal Host Dashboard (?host=PIN — invisible to regular guests) */
+    .host-modal-card {
+      max-width: 640px;
+      max-height: 90vh;
+      padding: 20px 18px;
+    }
+    .host-status-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 10px;
-      border-radius: 10px;
-      background: rgba(22, 3, 7, 0.6);
-      border: 1px solid rgba(216, 178, 94, 0.28);
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 210, 130, 0.45);
+      background: rgba(24, 4, 8, 0.72);
+      color: var(--gold-bright);
       margin-top: 8px;
     }
-    .upload-slot-meta {
-      font-size: 11px;
+    .host-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+    }
+    .host-status-dot.local {
+      background: #F5B84B;
+      box-shadow: 0 0 8px rgba(245, 184, 75, 0.75);
+    }
+    .host-notice {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(245, 184, 75, 0.1);
+      border: 1px dashed rgba(242, 210, 130, 0.45);
+      font-size: 11.5px;
+      line-height: 1.45;
       color: var(--champagne);
     }
-    .upload-slot-meta strong {
-      display: block;
+    .host-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 480px) {
+      .host-stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .host-stat {
+      background: linear-gradient(180deg, #3A0A12 0%, #240409 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .host-stat-num {
       font-family: var(--font-display);
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+    .host-stat-lbl {
+      font-family: var(--font-display);
+      font-size: 8px;
+      letter-spacing: 0.13em;
       color: var(--gold-bright);
       text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .host-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .host-filter-btn {
+      border: 1px solid var(--border-gold-soft);
+      background: rgba(24, 4, 8, 0.65);
+      color: var(--champagne);
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .host-filter-btn.active {
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .host-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .host-row {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(24, 4, 8, 0.66);
+      border: 1px solid rgba(216, 178, 94, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .host-row-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.2;
+    }
+    .host-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .host-tag {
+      font-family: var(--font-display);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(216, 178, 94, 0.14);
+      border: 1px solid rgba(216, 178, 94, 0.35);
+      color: var(--gold-bright);
+    }
+    .host-tag.attending {
+      background: rgba(74, 222, 128, 0.14);
+      border-color: rgba(74, 222, 128, 0.42);
+      color: #86EFAC;
+    }
+    .host-row-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: #F4E0BC;
+      margin-top: 6px;
+    }
+    .host-row-time {
+      font-size: 10px;
+      color: var(--champagne-muted);
+      margin-top: 4px;
+    }
+    .host-del-btn {
+      border: 1px solid rgba(216, 178, 94, 0.3);
+      background: rgba(44, 6, 12, 0.8);
+      color: var(--champagne-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+    .host-del-btn:hover {
+      border-color: #FCA5A5;
+      color: #FCA5A5;
+    }
+    .host-reopen-pill {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 45;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #3A0A12 0%, #240409 100%);
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .host-reopen-pill.visible {
+      display: inline-flex;
     }
 
-    /* Toast */
+    /* Toast (Supports optional inline fallback action button like Download .ics) */
     .toast {
       position: fixed;
       left: 50%;
@@ -1134,23 +1359,31 @@
       border: 1px solid var(--gold-bright);
       color: var(--ivory);
       font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.14em;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
       display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
     }
-    .toast.show { display: block; }
-
-    /* Hidden file input */
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
+    .toast.show { display: inline-flex; }
+    .toast-action {
+      border: 1px solid var(--gold-bright);
+      background: var(--gold-grad);
+      color: var(--gold-text-dark);
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -1163,7 +1396,6 @@
   <svg class="garland-left" viewBox="0 0 260 220" aria-hidden="true">
     <path d="M-10,10 Q60,120 140,85 Q195,62 245,0" fill="none" stroke="#8C5A1E" stroke-width="2.5"/>
     <path d="M-10,32 Q50,155 120,120 Q175,92 220,0" fill="none" stroke="#D8B25E" stroke-width="1.4" opacity="0.65"/>
-    <!-- Hanging Jasmine Tassel -->
     <g transform="translate(52,110)">
       <line x1="0" y1="0" x2="0" y2="54" stroke="#F6E8CC" stroke-width="2" stroke-dasharray="3 3"/>
       <circle cx="0" cy="18" r="5" fill="#FDF4E3"/><circle cx="0" cy="29" r="5" fill="#FDF4E3"/><circle cx="0" cy="40" r="5" fill="#FDF4E3"/>
@@ -1174,7 +1406,6 @@
       <circle cx="0" cy="16" r="4.5" fill="#FDF4E3"/><circle cx="0" cy="26" r="4.5" fill="#FDF4E3"/>
       <circle cx="0" cy="42" r="7.5" fill="#B82C3C"/><circle cx="0" cy="42" r="3.5" fill="#F5DA8A"/>
     </g>
-    <!-- Marigold & Rose Cluster -->
     <g>
       <circle cx="12" cy="42" r="13" fill="#D97518"/><circle cx="12" cy="42" r="7" fill="#F5B84B"/>
       <circle cx="32" cy="70" r="14" fill="#B82C3C"/><circle cx="32" cy="70" r="6.5" fill="#F2D282"/>
@@ -1222,11 +1453,8 @@
   <!-- Main Stage -->
   <main class="stage" id="stage"></main>
 
-  <!-- Subtle Floating Host Studio Button -->
-  <button class="studio-fab" id="studioFab" type="button">✦ Host Studio</button>
-
-  <!-- Hidden file input for live local artwork preview -->
-  <input type="file" id="artFileInput" accept="image/*" class="sr-only" />
+  <!-- Private Re-Open Button (ONLY appears when URL has ?host=YOUR_PIN) -->
+  <button class="host-reopen-pill" id="hostReopenBtn" type="button">✦ Host Dashboard</button>
 
   <!-- Slide-out Royal Navigation Drawer -->
   <div class="overlay drawer-overlay" id="navDrawerOverlay">
@@ -1234,7 +1462,7 @@
       <div>
         <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--border-gold-soft);">
           <span style="font-family:var(--font-display);font-size:12px;letter-spacing:0.18em;color:var(--gold-bright);">ROYAL MENU</span>
-          <button class="icon-btn" id="closeNavBtn" type="button">✕</button>
+          <button class="icon-btn" id="closeNavBtn" type="button" aria-label="Close Menu">✕</button>
         </div>
         <nav class="nav-list">
           <button class="nav-link" data-nav="engagement">Engagement · 11 Feb 2027</button>
@@ -1247,97 +1475,29 @@
           <button class="nav-link" data-modal="venueModal">Venue Guide</button>
           <button class="nav-link" data-modal="blessingsModal">Blessings Ledger</button>
           <button class="nav-link" id="copyLinkNavBtn">Copy Share Link</button>
-          <button class="nav-link" id="openStudioNavBtn">Host Studio</button>
         </nav>
       </div>
       <div style="padding-top:14px;border-top:1px solid var(--border-gold-soft);font-size:11px;color:var(--champagne-muted);text-align:center;">
-        <div style="font-family:var(--font-display);letter-spacing:0.14em;color:var(--gold-bright);margin-bottom:4px;">BIHAR × KARWAR</div>
-        Open access · No PIN required
+        <div style="font-family:var(--font-display);letter-spacing:0.14em;color:var(--gold-bright);margin-bottom:4px;">BEGUSARAI × KARWAR</div>
+        Maithili &amp; Konkani Heritage
       </div>
     </div>
   </div>
 
-  <!-- Host Studio Drawer -->
-  <div class="overlay drawer-overlay" id="studioOverlay">
-    <div class="drawer-panel studio-panel">
-      <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-gold-soft);">
-          <span style="font-family:var(--font-display);font-size:12px;letter-spacing:0.18em;color:var(--gold-bright);">HOST STUDIO</span>
-          <button class="icon-btn" id="closeStudioBtn" type="button">✕</button>
-        </div>
-        <p style="font-size:11.5px;color:var(--champagne);margin-top:10px;line-height:1.45;">
-          Preview your 4 PNG artworks locally, edit names/dates live, or flip the default chapter after February 2027.
-        </p>
-
-        <!-- Artwork Upload Slots -->
-        <div style="margin-top:14px;">
-          <div class="form-label">1. Artwork Slots (assets/*.png)</div>
-          <div class="upload-slot">
-            <div class="upload-slot-meta"><strong>Engagement Hero (3:2)</strong>assets/engagement-hero.png</div>
-            <button class="load-art-btn" data-upload-slot="engagementHero" type="button">Load</button>
-          </div>
-          <div class="upload-slot">
-            <div class="upload-slot-meta"><strong>Marriage Hero (3:2)</strong>assets/marriage-hero.png</div>
-            <button class="load-art-btn" data-upload-slot="marriageHero" type="button">Load</button>
-          </div>
-          <div class="upload-slot">
-            <div class="upload-slot-meta"><strong>Our Story Banner (16:9)</strong>assets/our-story.png</div>
-            <button class="load-art-btn" data-upload-slot="ourStory" type="button">Load</button>
-          </div>
-          <div class="upload-slot">
-            <div class="upload-slot-meta"><strong>Cultural Blend (16:9)</strong>assets/cultural-blend.png</div>
-            <button class="load-art-btn" data-upload-slot="culturalBlend" type="button">Load</button>
-          </div>
-        </div>
-
-        <!-- Live Details Editor -->
-        <div style="margin-top:16px;">
-          <div class="form-label">2. Live Details</div>
-          <div class="form-group">
-            <label class="form-label">Couple Names</label>
-            <input class="form-input" id="studioNames" type="text" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Default Chapter (Same Link)</label>
-            <select class="form-select" id="studioDefaultChapter">
-              <option value="engagement">Engagement (11 Feb 2027)</option>
-              <option value="marriage">Marriage (17 May 2027)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Engagement City</label>
-            <input class="form-input" id="studioEngCity" type="text" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Marriage City</label>
-            <input class="form-input" id="studioMarCity" type="text" />
-          </div>
-        </div>
-
-        <!-- Actions -->
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
-          <button class="btn-primary-gold" id="applyStudioBtn" type="button" style="width:100%;padding:11px;">Apply Live Preview</button>
-          <button class="btn-outline-gold" id="copyConfigBtn" type="button" style="width:100%;padding:10px;">Copy SITE_CONFIG Snippet</button>
-          <button class="btn-outline-gold" id="exportHtmlBtn" type="button" style="width:100%;padding:10px;">Export Configured HTML</button>
-        </div>
-      </div>
-      <p style="font-size:10px;color:var(--champagne-muted);margin-top:14px;text-align:center;">
-        Set <code>showStudioButton: false</code> before sharing with guests.
-      </p>
-    </div>
-  </div>
-
-  <!-- Our Story Modal -->
+  <!-- Our Story Modal (Rewritten for Coastal Mountain Explorer & Calm Anchor / Co-Explorer) -->
   <div class="overlay" id="storyModal">
     <div class="modal-card">
-      <button class="close-btn" data-close="storyModal" type="button">✕</button>
+      <button class="close-btn" data-close="storyModal" type="button" aria-label="Close">✕</button>
       <div class="modal-eyebrow">Our Royal Chronicle</div>
-      <h3 class="modal-title">Two Worlds, One Shared Journey</h3>
+      <h3 class="modal-title">Two Worlds, One Shared Compass</h3>
       <p class="modal-text">
-        We met amidst the quiet rhythm of the same workplace—two colleagues whose paths converged from remarkably different horizons. She carries the coastal grace of Karwar and a spirited devotion to mountain trails and bold adventures. He hails from the storied heart of Mithila, deeply loyal to unhurried comfort, warm tea, and the royal art of relaxation.
+        Our story began amidst the quiet cadence of the same workplace—two colleagues whose paths crossed from remarkably different corners of India. She brings the sunlit warmth of Karwar and a fearless heart drawn to mist-kissed peaks, winding mountain trails, and every horizon waiting to be discovered.
       </p>
       <p class="modal-text">
-        Between every summit she dreams of climbing and every serene afternoon he cherishes, we discovered a harmony that feels timeless, effortless, and unmistakably ours.
+        He carries the storied warmth of Begusarai and Mithila—thoughtful, steady, and deeply considerate, happiest not sitting still on the sidelines, but walking right beside her with an open hand and a shared curiosity for everywhere life leads next.
+      </p>
+      <p class="modal-text">
+        Where her spirit sparks every new adventure and his calm presence turns every journey into home, we found a rhythm that feels effortless, joyful, and unmistakably ours.
       </p>
     </div>
   </div>
@@ -1345,11 +1505,11 @@
   <!-- Cultural Blend Heritage Guide Modal -->
   <div class="overlay" id="heritageModal">
     <div class="modal-card">
-      <button class="close-btn" data-close="heritageModal" type="button">✕</button>
+      <button class="close-btn" data-close="heritageModal" type="button" aria-label="Close">✕</button>
       <div class="modal-eyebrow">Maithili × Konkani Heritage</div>
       <h3 class="modal-title">Where Kohbar Meets the Coast</h3>
       <p class="modal-text">
-        <strong style="color:var(--gold-bright);">Mithila (Bihar):</strong> Celebrated for sacred Kohbar wedding artistry adorned with lotus blooms, twin fish, sun, moon, and bamboo—symbols of auspiciousness, abundance, and eternal devotion. Ceremonies include <em>Chumavan</em> blessings and <em>Sindoor Daan</em>.
+        <strong style="color:var(--gold-bright);">Mithila (Begusarai, Bihar):</strong> Celebrated for sacred Kohbar wedding artistry adorned with lotus blooms, twin fish, sun, moon, and bamboo—symbols of auspiciousness, abundance, and eternal devotion. Ceremonies include <em>Chumavan</em> blessings and <em>Sindoor Daan</em>.
       </p>
       <p class="modal-text">
         <strong style="color:var(--gold-bright);">Konkani (Karwar, Karnataka):</strong> Steeped in luminous silk sarees woven with gold zari, fragrant white jasmine garlands, emerald glass bangles, and sunlit coastline customs including the joyful <em>Kashi Yatra</em> ritual and sacred <em>Saptapadi</em> vows.
@@ -1357,74 +1517,70 @@
     </div>
   </div>
 
-  <!-- RSVP Modal -->
+  <!-- RSVP Modal (Clean, No Dietary Field, Firebase Firestore + Graceful Fallback) -->
   <div class="overlay" id="rsvpModal">
     <div class="modal-card">
-      <button class="close-btn" data-close="rsvpModal" type="button">✕</button>
+      <button class="close-btn" data-close="rsvpModal" type="button" aria-label="Close">✕</button>
       <div class="modal-eyebrow">Royal Response</div>
       <h3 class="modal-title">Confirm Your Presence</h3>
-      <p style="font-size:12px;color:var(--champagne-muted);margin-top:4px;">
-        Placeholder RSVP saved locally for demo. Wire your WhatsApp link or Google Sheet in <code>SITE_CONFIG</code> anytime.
+      <p style="font-size:12.5px;color:var(--champagne);margin-top:4px;line-height:1.45;">
+        We would be truly honoured to celebrate with you. Please share your response below.
       </p>
       <form id="rsvpForm">
         <div class="form-group">
-          <label class="form-label">Honoured Guest Name</label>
-          <input class="form-input" id="rsvpName" required placeholder="e.g., Shri & Smt. Kulkarni" />
+          <label class="form-label" for="rsvpName">Honoured Guest Name</label>
+          <input class="form-input" id="rsvpName" required placeholder="e.g., Shri &amp; Smt. Kulkarni" />
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div class="form-group">
-            <label class="form-label">Attendance</label>
+            <label class="form-label" for="rsvpStatus">Attendance</label>
             <select class="form-select" id="rsvpStatus">
-              <option>Joyfully Attending</option>
-              <option>Sending Blessings</option>
+              <option value="Joyfully Attending">Joyfully Attending</option>
+              <option value="Sending Blessings">Sending Blessings</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Guest Count</label>
+            <label class="form-label" for="rsvpCount">Guest Count</label>
             <select class="form-select" id="rsvpCount">
-              <option>1 Guest</option>
-              <option selected>2 Guests</option>
-              <option>3 Guests</option>
-              <option>4+ Family</option>
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5+ Family</option>
             </select>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div class="form-group">
-            <label class="form-label">Ceremony</label>
-            <select class="form-select" id="rsvpEvent">
-              <option value="engagement">Engagement (11 Feb)</option>
-              <option value="marriage">Marriage (17 May)</option>
-              <option value="both">Both Celebrations</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Dietary Preference</label>
-            <select class="form-select" id="rsvpDiet">
-              <option>Vegetarian</option>
-              <option>Jain Vegetarian</option>
-              <option>No Preference</option>
-            </select>
-          </div>
+        <div class="form-group">
+          <label class="form-label" for="rsvpEvent">Ceremony</label>
+          <select class="form-select" id="rsvpEvent">
+            <option value="engagement">Engagement · 11 Feb 2027 (Karwar)</option>
+            <option value="marriage">Marriage · 17 May 2027 (Begusarai)</option>
+            <option value="both">Both Celebrations</option>
+          </select>
         </div>
-        <button class="btn-primary-gold" type="submit" style="width:100%;margin-top:16px;padding:12px;">Confirm Royal RSVP</button>
+        <div class="form-group">
+          <label class="form-label" for="rsvpNote">Personal Note (Optional)</label>
+          <input class="form-input" id="rsvpNote" maxlength="180" placeholder="e.g., Looking forward to celebrating with you both!" />
+        </div>
+        <button class="btn-primary-gold" id="rsvpSubmitBtn" type="submit" style="width:100%;margin-top:16px;padding:12px;">Confirm Royal RSVP</button>
       </form>
-      <div id="rsvpSuccess" style="display:none;text-align:center;padding:16px 6px;">
+      <div id="rsvpSuccess" style="display:none;text-align:center;padding:18px 6px 8px;">
         <div style="font-size:28px;color:var(--gold-bright);">✦</div>
         <h4 style="font-family:var(--font-serif);font-size:24px;margin-top:4px;">With Our Warmest Gratitude</h4>
-        <p id="rsvpSuccessMsg" class="modal-text" style="font-size:15px;"></p>
+        <p id="rsvpSuccessMsg" class="modal-text" style="font-size:15.5px;"></p>
+        <button class="btn-outline-gold" data-close="rsvpModal" type="button" style="margin-top:16px;padding:10px 24px;">Return to Invite</button>
       </div>
     </div>
   </div>
 
-  <!-- Venue Guide Modal -->
+  <!-- Venue Guide Modal (Bright, Line-Broken Travel Notes) -->
   <div class="overlay" id="venueModal">
     <div class="modal-card">
-      <button class="close-btn" data-close="venueModal" type="button">✕</button>
+      <button class="close-btn" data-close="venueModal" type="button" aria-label="Close">✕</button>
       <div class="modal-eyebrow" id="venueModalEyebrow">Venue &amp; Travel Guide</div>
       <h3 class="modal-title" id="venueModalTitle">Venue Details</h3>
-      <p class="modal-text" id="venueModalAddress"></p>
-      <p class="modal-text" id="venueModalTravel" style="font-size:14.5px;color:var(--champagne-muted);"></p>
+      <p class="modal-text" id="venueModalAddress" style="color:var(--ivory);font-size:17px;"></p>
+      <div class="venue-travel-list" id="venueModalTravel"></div>
       <div style="display:flex;gap:10px;margin-top:16px;">
         <button class="btn-primary-gold" id="venueMapLinkBtn" type="button" style="flex:1;padding:11px;">Open Google Maps</button>
         <button class="btn-outline-gold" data-close="venueModal" type="button" style="flex:1;padding:11px;">Close</button>
@@ -1432,14 +1588,14 @@
     </div>
   </div>
 
-  <!-- Blessings Ledger Modal -->
+  <!-- Blessings Ledger Modal (Live Firestore Sync When Configured) -->
   <div class="overlay" id="blessingsModal">
     <div class="modal-card">
-      <button class="close-btn" data-close="blessingsModal" type="button">✕</button>
+      <button class="close-btn" data-close="blessingsModal" type="button" aria-label="Close">✕</button>
       <div class="modal-eyebrow">Guest Blessings Ledger</div>
       <h3 class="modal-title">Inscribe Your Blessings</h3>
-      <p style="font-size:11.5px;color:var(--champagne-muted);margin-top:4px;">
-        Stored locally in this browser. Connect to Google Sheets later for multi-device sharing.
+      <p style="font-size:12px;color:var(--champagne);margin-top:4px;line-height:1.45;">
+        Share your warm wishes and blessings for Kundendu &amp; Poorva.
       </p>
       <form id="blessingForm" style="margin-top:10px;">
         <div class="form-group">
@@ -1448,26 +1604,91 @@
         <div class="form-group">
           <textarea class="form-textarea" id="blessingMsg" rows="2" required placeholder="Write a royal blessing for the couple..."></textarea>
         </div>
-        <button class="btn-primary-gold" type="submit" style="width:100%;margin-top:10px;padding:11px;">Add to Blessings Ledger</button>
+        <button class="btn-primary-gold" id="blessingSubmitBtn" type="submit" style="width:100%;margin-top:10px;padding:11px;">Add to Blessings Ledger</button>
       </form>
       <div id="blessingsList" style="margin-top:14px;"></div>
     </div>
   </div>
 
+  <!-- Private Royal Host Dashboard Modal (Opens ONLY via ?host=YOUR_PIN) -->
+  <div class="overlay" id="hostDashboardOverlay">
+    <div class="modal-card host-modal-card">
+      <button class="close-btn" data-close="hostDashboardOverlay" type="button" aria-label="Close Dashboard">✕</button>
+      <div class="modal-eyebrow">Private Royal Concierge</div>
+      <h3 class="modal-title">Host RSVP Dashboard</h3>
+      <div class="host-status-pill" id="hostSyncBadge">
+        <span class="host-status-dot local" id="hostSyncDot"></span>
+        <span id="hostSyncText">Local Preview Mode</span>
+      </div>
+      <div class="host-notice" id="hostSetupNotice">
+        Paste your 6-line Firebase config into <code>SITE_CONFIG.firebase</code> inside <code>index.html</code> to receive live RSVPs &amp; Blessings from all guests' phones.
+      </div>
+
+      <div class="host-stats-grid">
+        <div class="host-stat">
+          <div class="host-stat-num" id="statTotalGuests">0</div>
+          <div class="host-stat-lbl">Total Guests</div>
+        </div>
+        <div class="host-stat">
+          <div class="host-stat-num" id="statAttending">0</div>
+          <div class="host-stat-lbl">Attending</div>
+        </div>
+        <div class="host-stat">
+          <div class="host-stat-num" id="statEng">0</div>
+          <div class="host-stat-lbl">Engagement</div>
+        </div>
+        <div class="host-stat">
+          <div class="host-stat-num" id="statMar">0</div>
+          <div class="host-stat-lbl">Marriage</div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:12px;">
+        <input class="form-input" id="hostSearchInput" type="search" placeholder="Search guest name or note..." />
+      </div>
+
+      <div class="host-toolbar" id="hostFilters">
+        <button class="host-filter-btn active" type="button" data-hfilter="all">All</button>
+        <button class="host-filter-btn" type="button" data-hfilter="attending">Attending</button>
+        <button class="host-filter-btn" type="button" data-hfilter="engagement">Engagement</button>
+        <button class="host-filter-btn" type="button" data-hfilter="marriage">Marriage</button>
+        <button class="host-filter-btn" type="button" data-hfilter="blessings">Sending Blessings</button>
+      </div>
+
+      <div class="host-list" id="hostRsvpList"></div>
+
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn-primary-gold" id="hostExportCsvBtn" type="button" style="flex:1;padding:11px;">Export CSV Backup</button>
+        <button class="btn-outline-gold" id="hostRefreshBtn" type="button" style="flex:0.7;padding:11px;">Refresh</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button class="toast-action" id="toastActionBtn" type="button" style="display:none;"></button>
+  </div>
 
   <script>
     /* ============================================================
        SINGLE EDITABLE CONFIGURATION BLOCK
-       Edit details, dates, venues, or swap image paths right here!
+       Paste your Firebase config below to enable live RSVPs &
+       Blessings across all guests' phones!
     ============================================================ */
     const SITE_CONFIG = {
       defaultChapter: "engagement", // Flip to "marriage" after Feb 2027 without changing URL
-      showStudioButton: true,       // Flip to false before sharing with guests
+      hostDashboardPin: "2027",     // Private URL: https://kundendushekhar.github.io/royal-union/?host=2027
       coupleNames: "Kundendu & Poorva",
       heritageLabel: "Maithili & Konkani Heritage",
-      rsvpPlaceholderUrl: "https://wa.me/919525631134",
+      firebase: {
+        apiKey: "",
+        authDomain: "",
+        projectId: "",
+        storageBucket: "",
+        messagingSenderId: "",
+        appId: ""
+      },
       images: {
         engagementHero: "assets/engagement-hero.png",
         marriageHero: "assets/marriage-hero.png",
@@ -1477,6 +1698,8 @@
       videos: {
         engagementHero: "assets/engagement-hero.mp4",
         marriageHero: "assets/marriage-hero.mp4",
+        ourStory: "assets/our-story.mp4",
+        culturalBlend: "assets/cultural-blend.mp4",
         ringA: "assets/ring-a.mp4",
         ringB: "assets/ring-b.mp4"
       },
@@ -1486,12 +1709,17 @@
         city: "Karwar, Karnataka",
         shortCity: "Karwar",
         dateISO: "2027-02-11T17:00:00+05:30",
-        timeDisplay: "5:00 PM Onwards · 11 Feb 2027",
+        dateLabel: "11 Feb 2027",
+        timeLabel: "5:00 PM Onwards",
         venueName: "Sada Aananda Palace",
         venueAddress: "Sada Aananda Palace, Karwar, Karnataka",
-        travelNote: "Nearest Station: Karwar Railway Station (Konkan Railway) · Nearest Airport: Goa (GOI / GOX). Weather tip: Coastal warm breeze; breathable silks & festive cottons encouraged.",
-        mapUrl: "https://maps.app.goo.gl/ppckJu9VFAgrspgk9",
-        attire: "Royal Festive · Crimson & Gold"
+        highlights: ["Ring Exchange", "Royal Dinner", "Music & Blessings"],
+        travelNotes: [
+          { label: "Nearest Station", value: "Karwar Railway Station (Konkan Railway)" },
+          { label: "Nearest Airport", value: "Goa International Airport (GOI / GOX)" },
+          { label: "Weather Tip", value: "Pleasant coastal evening breeze (~24–28°C); light, comfortable attire recommended." }
+        ],
+        mapUrl: "https://maps.app.goo.gl/ppckJu9VFAgrspgk9"
       },
       marriage: {
         eyebrow: "THE MARRIAGE · 17 MAY 2027 (BEGUSARAI)",
@@ -1499,12 +1727,16 @@
         city: "Begusarai, Bihar",
         shortCity: "Begusarai",
         dateISO: "2027-05-17T20:00:00+05:30",
-        timeDisplay: "8:00 PM Onwards · 17 May 2027",
+        dateLabel: "17 May 2027",
+        timeLabel: "8:00 PM Onwards",
         venueName: "Tahiti Resort",
         venueAddress: "Tahiti Resort, Begusarai, Bihar",
-        travelNote: "Nearest Station: Begusarai Railway Station · Nearest Airports: Jay Prakash Narayan International Airport, Patna (PAT) & Darbhanga Airport (DBR). Dress code: Royal Festive / Silk & Sherwani.",
-        mapUrl: "https://maps.app.goo.gl/2CviBesFF5MJk5Sw9",
-        attire: "Traditional Silk · Zari & Jasmine"
+        travelNotes: [
+          { label: "Nearest Station", value: "Begusarai Railway Station" },
+          { label: "Nearest Airport", value: "Jay Prakash Narayan Intl. Airport, Patna (PAT) & Darbhanga Airport (DBR)" },
+          { label: "Weather Tip", value: "Warm May evening (~28–34°C); breezy, breathable fabrics recommended." }
+        ],
+        mapUrl: "https://maps.app.goo.gl/2CviBesFF5MJk5Sw9"
       },
       rituals: [
         {
@@ -1512,72 +1744,95 @@
           label: "Haldi",
           time: "Day 1 · 10:00 AM (Placeholder)",
           title: "Sacred Haldi Ceremony",
-          desc: "Golden turmeric blessings amidst coastal marigolds and joyful songs as both families gather to celebrate.",
-          dress: "Sunlit Marigold & Ivory"
+          desc: "Golden turmeric blessings amidst coastal marigolds and joyful songs as both families gather to celebrate."
         },
         {
           id: "mehendi",
           label: "Mehendi",
           time: "Day 1 · 4:00 PM (Placeholder)",
           title: "Mehendi & Emerald Bangles",
-          desc: "Intricate henna artistry paired with auspicious green Konkani glass bangles and Maithili folk melodies.",
-          dress: "Emerald Green & Festive Gold"
+          desc: "Intricate henna artistry paired with auspicious green Konkani glass bangles and Maithili folk melodies."
         },
         {
           id: "sangeet",
           label: "Sangeet",
           time: "Day 2 · 7:00 PM (Placeholder)",
           title: "The Royal Sangeet",
-          desc: "An enchanting evening under warm lanterns where North Indian rhythm greets the grace of the Konkan coast.",
-          dress: "Candlelit Jewel Tones"
+          desc: "An enchanting evening under warm lanterns where North Indian rhythm greets the grace of the Konkan coast."
         },
         {
           id: "muhurtham",
           label: "Muhurtham",
           time: "Day 3 · 10:30 AM (Placeholder)",
           title: "Sacred Muhurtham & Pheras",
-          desc: "Chumavan, Kashi Yatra, Sindoor Daan, and Saptapadi — uniting both ancestries beneath one sacred mandap.",
-          dress: "Traditional Silk Saree & Sherwani"
+          desc: "Chumavan, Kashi Yatra, Sindoor Daan, and Saptapadi — uniting both ancestries beneath one sacred mandap."
         },
         {
           id: "feast",
           label: "Royal Feast",
           time: "Day 3 · 1:00 PM & Evening (Placeholder)",
           title: "The Royal Banquet Feast",
-          desc: "A grand celebratory feast curating heritage delicacies from Mithila kitchens alongside coastal Karwar classics.",
-          dress: "Royal Reception Elegance"
+          desc: "A grand celebratory feast curating heritage delicacies from Mithila kitchens alongside coastal Karwar classics."
         }
       ]
     };
 
     /* ============================================================
-       RUNTIME STATE
+       RUNTIME STATE & LOCAL FALLBACK STORAGE
     ============================================================ */
-    function loadSavedBlessings() {
+    const DEFAULT_BLESSINGS = [
+      {
+        id: "default-1",
+        name: "Royal Court",
+        message: "May your union be blessed with radiant mornings, mountain horizons, and timeless joy."
+      }
+    ];
+
+    function readLocal(key, fallback) {
       try {
-        const raw = localStorage.getItem("royal_union_blessings");
+        const raw = localStorage.getItem(key);
         const parsed = raw ? JSON.parse(raw) : null;
-        if (Array.isArray(parsed) && parsed.length) return parsed;
+        if (Array.isArray(parsed)) return parsed;
       } catch (e) {}
-      return [
-        {
-          name: "Royal Court",
-          message: "May your union be blessed with serene mornings, grand mountain horizons, and timeless joy."
-        }
-      ];
+      return fallback;
+    }
+
+    function writeLocal(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
     }
 
     const state = {
       chapter: getInitialChapter(),
       viewMode: "guest", // "guest" | "compare"
       activeRitual: "haldi",
-      sessionImages: {}, // Holds FileReader data URLs uploaded via Host Studio
-      uploadTargetSlot: null,
       audioOn: false,
       activeObservers: [],
       activeTimers: [],
-      blessings: loadSavedBlessings()
+      isHostMode: checkHostMode(),
+      hostFilter: "all",
+      hostSearch: "",
+      firebaseReady: false,
+      fb: null,
+      rsvps: readLocal("royal_union_rsvps", []),
+      blessings: readLocal("royal_union_blessings", DEFAULT_BLESSINGS)
     };
+
+    function checkHostMode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const pin = params.get("host");
+        return Boolean(pin && SITE_CONFIG.hostDashboardPin && pin === String(SITE_CONFIG.hostDashboardPin));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isFirebaseConfigured() {
+      const f = SITE_CONFIG.firebase;
+      return Boolean(f && f.apiKey && f.projectId && !String(f.apiKey).startsWith("PASTE_"));
+    }
 
     function getInitialChapter() {
       const h = (window.location.hash || "").replace("#", "").toLowerCase();
@@ -1586,13 +1841,146 @@
     }
 
     function getImageSrc(slot) {
-      return state.sessionImages[slot] || SITE_CONFIG.images[slot];
+      return SITE_CONFIG.images[slot];
     }
 
     /* ============================================================
-       SHARED MONOCHROME GOLD SVG ICONS (Consistent on All Phones)
+       FIREBASE FIRESTORE LOADER (Zero-Blocking Dynamic ES Module)
     ============================================================ */
-    const CROWN_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18l-1.6-9.6-4.7 3.8L12 5l-2.7 7.2-4.7-3.8L3 18zm1 2h16v1.5H4V20z"/></svg>`;
+    async function initFirebase() {
+      if (!isFirebaseConfigured()) {
+        updateHostSyncUI();
+        return;
+      }
+      try {
+        const [appMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js")
+        ]);
+        const app = appMod.initializeApp(SITE_CONFIG.firebase);
+        const db = fsMod.getFirestore(app);
+        state.fb = {
+          db,
+          collection: fsMod.collection,
+          addDoc: fsMod.addDoc,
+          getDocs: fsMod.getDocs,
+          deleteDoc: fsMod.deleteDoc,
+          doc: fsMod.doc,
+          query: fsMod.query,
+          orderBy: fsMod.orderBy,
+          onSnapshot: fsMod.onSnapshot,
+          serverTimestamp: fsMod.serverTimestamp
+        };
+        state.firebaseReady = true;
+        updateHostSyncUI();
+
+        const bQuery = state.fb.query(
+          state.fb.collection(db, "blessings"),
+          state.fb.orderBy("createdAt", "desc")
+        );
+        state.fb.onSnapshot(bQuery, snap => {
+          const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          state.blessings = items.length ? items : DEFAULT_BLESSINGS;
+          if (document.getElementById("blessingsModal").classList.contains("open")) {
+            renderBlessings();
+          }
+        }, () => {});
+
+        if (state.isHostMode) {
+          subscribeHostRsvps();
+        }
+      } catch (err) {
+        state.firebaseReady = false;
+        updateHostSyncUI();
+      }
+    }
+
+    let unsubscribeHostRsvps = null;
+    function subscribeHostRsvps() {
+      if (!state.firebaseReady || !state.fb) {
+        renderHostDashboard();
+        return;
+      }
+      if (unsubscribeHostRsvps) {
+        try { unsubscribeHostRsvps(); } catch (e) {}
+      }
+      const rQuery = state.fb.query(
+        state.fb.collection(state.fb.db, "rsvps"),
+        state.fb.orderBy("createdAt", "desc")
+      );
+      unsubscribeHostRsvps = state.fb.onSnapshot(rQuery, snap => {
+        state.rsvps = snap.docs.map(d => {
+          const data = d.data();
+          let ts = Date.now();
+          if (data.createdAt && typeof data.createdAt.toMillis === "function") {
+            ts = data.createdAt.toMillis();
+          } else if (typeof data.clientTime === "number") {
+            ts = data.clientTime;
+          }
+          return { id: d.id, ...data, ts };
+        });
+        renderHostDashboard();
+      }, () => {
+        showToast("Check Firestore read rules to view live RSVPs");
+      });
+    }
+
+    async function saveRsvpRecord(record) {
+      if (state.firebaseReady && state.fb) {
+        await state.fb.addDoc(state.fb.collection(state.fb.db, "rsvps"), {
+          ...record,
+          clientTime: Date.now(),
+          createdAt: state.fb.serverTimestamp()
+        });
+        return "firestore";
+      }
+      const localItem = { id: "local-" + Date.now(), ...record, ts: Date.now() };
+      state.rsvps.unshift(localItem);
+      writeLocal("royal_union_rsvps", state.rsvps);
+      if (state.isHostMode) renderHostDashboard();
+      return "local";
+    }
+
+    async function deleteRsvpRecord(id) {
+      if (state.firebaseReady && state.fb && !String(id).startsWith("local-")) {
+        await state.fb.deleteDoc(state.fb.doc(state.fb.db, "rsvps", id));
+      } else {
+        state.rsvps = state.rsvps.filter(r => r.id !== id);
+        writeLocal("royal_union_rsvps", state.rsvps);
+        renderHostDashboard();
+      }
+      showToast("Entry removed");
+    }
+
+    async function saveBlessingRecord(name, message) {
+      if (state.firebaseReady && state.fb) {
+        await state.fb.addDoc(state.fb.collection(state.fb.db, "blessings"), {
+          name,
+          message,
+          clientTime: Date.now(),
+          createdAt: state.fb.serverTimestamp()
+        });
+        return "firestore";
+      }
+      state.blessings.unshift({ id: "local-" + Date.now(), name, message, ts: Date.now() });
+      writeLocal("royal_union_blessings", state.blessings);
+      renderBlessings();
+      return "local";
+    }
+
+    /* ============================================================
+       SHARED MONOCHROME GOLD SVG ICONS (Option B: K & P Monogram Seal)
+    ============================================================ */
+    const MONOGRAM_SEAL_SVG = `
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <polygon points="12.5,2.5 27.5,2.5 37.5,12.5 37.5,27.5 27.5,37.5 12.5,37.5 2.5,27.5 2.5,12.5" stroke="#F2D282" stroke-width="1.5"/>
+        <polygon points="13.8,5.6 26.2,5.6 34.4,13.8 34.4,26.2 26.2,34.4 13.8,34.4 5.6,26.2 5.6,13.8" stroke="#D8B25E" stroke-width="0.7" opacity="0.75"/>
+        <circle cx="20" cy="2.5" r="1.4" fill="#F2D282"/>
+        <circle cx="20" cy="37.5" r="1.4" fill="#F2D282"/>
+        <circle cx="2.5" cy="20" r="1.2" fill="#D8B25E"/>
+        <circle cx="37.5" cy="20" r="1.2" fill="#D8B25E"/>
+        <text x="20" y="24.2" text-anchor="middle" fill="#FDF4E3" font-family="Cormorant Garamond, Georgia, serif" font-size="13.5" font-weight="700" letter-spacing="-0.4">K&amp;P</text>
+      </svg>`;
 
     const MENU_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>`;
 
@@ -1600,9 +1988,6 @@
 
     const AUDIO_OFF_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>`;
 
-    /* ============================================================
-       SHARED ORNATE SVG ELEMENTS (GEOMETRIC FILIGREE ONLY — NO CARTOONS)
-    ============================================================ */
     const CORNER_CURL_SVG = `
       <svg viewBox="0 0 60 60" fill="none" stroke="#F2D282" stroke-width="1.4" stroke-linecap="round">
         <path d="M4,54 L4,14 Q4,4 14,4 L54,4"/>
@@ -1626,31 +2011,26 @@
         <div class="art-fallback" data-fallback-for="${slot}">
           ${LOTUS_FILIGREE_SVG}
           <div class="art-fallback-label">${label}</div>
-          <button class="load-art-btn" type="button" data-upload-slot="${slot}">Load Artwork</button>
         </div>
         <img src="${src}" alt="${alt}" class="${className}" style="position:relative;z-index:2;" onerror="this.style.display='none';" onload="this.style.display='block';" />
       `;
     }
 
-    function buildHeroMediaHTML(slot, alt, className, label) {
+    function buildHeroMediaHTML(slot, alt, className, label, videoClass = "hero-video") {
       const imgSrc = getImageSrc(slot);
       const vidSrc = SITE_CONFIG.videos && SITE_CONFIG.videos[slot];
-      const useVideo = Boolean(vidSrc) && !state.sessionImages[slot];
       return `
         <div class="art-fallback" data-fallback-for="${slot}">
           ${LOTUS_FILIGREE_SVG}
           <div class="art-fallback-label">${label}</div>
-          <button class="load-art-btn" type="button" data-upload-slot="${slot}">Load Artwork</button>
         </div>
         <img src="${imgSrc}" alt="${alt}" class="${className}" style="position:absolute;inset:0;z-index:2;" onerror="this.style.display='none';" onload="this.style.display='block';" />
-        ${useVideo ? `<video class="${className} hero-video" src="${vidSrc}" poster="${imgSrc}" autoplay loop muted playsinline webkit-playsinline preload="auto" style="position:absolute;inset:0;z-index:3;" onerror="this.style.display='none';"></video>` : ""}
+        ${vidSrc ? `<video class="${className} ${videoClass}" src="${vidSrc}" poster="${imgSrc}" autoplay loop muted playsinline webkit-playsinline preload="auto" style="position:absolute;inset:0;z-index:3;" onerror="this.style.display='none';"></video>` : ""}
       `;
     }
 
     /* ============================================================
        DYNAMIC SINGLE-LINE HERO NAME FITTER
-       Safety net on top of CSS cqi clamp() for narrow phones &
-       aggressive OS font-size scaling.
     ============================================================ */
     function fitHeroNames() {
       document.querySelectorAll(".hero-names").forEach(el => {
@@ -1682,22 +2062,22 @@
         <!-- Eyebrow Strip -->
         <div class="eyebrow-strip">${cfg.eyebrow}</div>
 
-        <!-- Header Bar -->
+        <!-- Header Bar (Option B: K & P Monogram Seal + BEGUSARAI × KARWAR) -->
         <header class="invite-header">
           <div class="brand-mark">
-            <span class="brand-crown">${CROWN_SVG}</span>
+            <span class="brand-seal">${MONOGRAM_SEAL_SVG}</span>
             <span>The Royal Union</span>
           </div>
           <div class="header-actions">
             <button class="icon-btn" type="button" data-action="menu" title="Menu" aria-label="Menu">${MENU_SVG}</button>
             <button class="icon-btn" type="button" data-action="audio" title="Toggle gentle royal chime" aria-label="Audio toggle">${state.audioOn ? AUDIO_ON_SVG : AUDIO_OFF_SVG}</button>
-            <span class="heritage-badge">BIHAR × KARWAR</span>
+            <span class="heritage-badge">BEGUSARAI × KARWAR</span>
           </div>
         </header>
 
         <!-- 3:2 Hero Banner (Looping MP4 with PNG Poster Fallback) -->
         <div class="hero-wrap">
-          ${buildHeroMediaHTML(isEng ? "engagementHero" : "marriageHero", isEng ? "Royal Engagement Hero" : "Royal Marriage Hero", "hero-img", isEng ? "Engagement Artwork Slot (3:2)" : "Marriage Artwork Slot (3:2)")}
+          ${buildHeroMediaHTML(isEng ? "engagementHero" : "marriageHero", isEng ? "Royal Engagement Hero" : "Royal Marriage Hero", "hero-img", isEng ? "Engagement Artwork" : "Marriage Artwork")}
           <div class="corner-curl tl">${CORNER_CURL_SVG}</div>
           <div class="corner-curl tr">${CORNER_CURL_SVG}</div>
           <div class="hero-vignette"></div>
@@ -1728,7 +2108,7 @@
           <!-- Marriage Only: Muhurtham & Reception Card -->
           <div class="royal-card muhurtham-card">
             <h2 class="muhurtham-title">The Muhurtham &amp; Reception</h2>
-            <div class="muhurtham-meta">${escapeHtml(cfg.city)} &nbsp;|&nbsp; 17 May 2027 · 8:00 PM</div>
+            <div class="muhurtham-meta">${escapeHtml(cfg.city)} &nbsp;|&nbsp; ${escapeHtml(cfg.dateLabel)} · 8:00 PM</div>
             <div class="muhurtham-desc">Maithili Traditional Pheras &amp; Konkani Coastline Customs</div>
           </div>
           ` : ""}
@@ -1747,17 +2127,17 @@
           ${isEng ? `
           <!-- Engagement: Our Story Wide Split Banner -->
           <div class="split-banner" data-modal="storyModal" role="button" tabindex="0">
-            ${buildImageHTML("ourStory", "Our Story Split Banner", "banner-img", "Our Story Banner (16:9)")}
+            ${buildHeroMediaHTML("ourStory", "Our Story Split Banner", "banner-img", "Our Story Banner", "banner-video")}
             <div class="banner-scrim"></div>
             <div class="banner-content">
               <div class="banner-title">Our Story</div>
               <div class="banner-sub">We met at work… Two different worlds, one shared journey.</div>
             </div>
             <span class="frosted-pill left">Adventure &amp; Mountains Lover</span>
-            <span class="frosted-pill right">Relaxed &amp; Content</span>
+            <span class="frosted-pill right">Her Calm Anchor &amp; Co-Explorer</span>
           </div>
 
-          <!-- Engagement: Dedicated Ring Exchange Crossfade Card (Option 1: Ring A → Ring B) -->
+          <!-- Engagement: Dedicated Ring Exchange Crossfade Card (Option 1: Ring A -> Ring B) -->
           <div class="royal-card ring-card" id="ringExchangeCard">
             <div style="text-align:center;">
               <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.2em;color:var(--gold-bright);text-transform:uppercase;">A Sacred Promise</div>
@@ -1766,7 +2146,7 @@
             <div class="ring-stage" title="Tap to play or switch ring exchange clip">
               <div class="ring-stage-fallback">
                 ${LOTUS_FILIGREE_SVG}
-                <span>The Ring Exchange (16:9)</span>
+                <span>The Ring Exchange</span>
               </div>
               <video class="ring-vid is-active" data-ring-vid="a" src="${escapeHtml(SITE_CONFIG.videos.ringA)}" poster="${escapeHtml(getImageSrc("engagementHero"))}" muted playsinline webkit-playsinline preload="auto" onerror="this.style.display='none';"></video>
               <video class="ring-vid" data-ring-vid="b" src="${escapeHtml(SITE_CONFIG.videos.ringB)}" poster="${escapeHtml(getImageSrc("engagementHero"))}" muted playsinline webkit-playsinline preload="auto" onerror="this.style.display='none';"></video>
@@ -1777,7 +2157,7 @@
             </div>
           </div>
 
-          <!-- Royal Ceremony Snapshot Card -->
+          <!-- Royal Ceremony Snapshot Card (Fixed 2-Line Timing + Option A: Evening Highlights) -->
           <div class="royal-card">
             <div style="text-align:center;">
               <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.2em;color:var(--gold-bright);text-transform:uppercase;">Royal Ceremony Snapshot</div>
@@ -1790,11 +2170,16 @@
               </div>
               <div class="snapshot-item">
                 <div class="snapshot-lbl">Timing</div>
-                <div class="snapshot-val">${escapeHtml(cfg.timeDisplay)}</div>
+                <div class="timing-stack">
+                  <span class="timing-date">${escapeHtml(cfg.dateLabel)}</span>
+                  <span class="timing-hour">${escapeHtml(cfg.timeLabel)}</span>
+                </div>
               </div>
               <div class="snapshot-item" style="grid-column:span 2;">
-                <div class="snapshot-lbl">Royal Attire Note</div>
-                <div class="snapshot-val">${escapeHtml(cfg.attire)} — Heritage elegance encouraged</div>
+                <div class="snapshot-lbl">Evening Highlights</div>
+                <div class="highlights-row">
+                  ${cfg.highlights.map((h, i) => `<span>${escapeHtml(h)}</span>${i < cfg.highlights.length - 1 ? '<span class="highlights-sep">·</span>' : ""}`).join("")}
+                </div>
               </div>
             </div>
           </div>
@@ -1808,7 +2193,7 @@
           ` : `
           <!-- Marriage: Cultural Blend Wide Split Banner -->
           <div class="split-banner" data-modal="heritageModal" role="button" tabindex="0">
-            ${buildImageHTML("culturalBlend", "Cultural Blend Split Banner", "banner-img", "Cultural Blend Banner (16:9)")}
+            ${buildHeroMediaHTML("culturalBlend", "Cultural Blend Split Banner", "banner-img", "Cultural Blend Banner", "banner-video")}
             <div class="banner-scrim"></div>
             <div class="banner-content">
               <div class="banner-title">Cultural Blend</div>
@@ -1833,8 +2218,7 @@
             <div class="ritual-detail">
               <div style="font-family:var(--font-display);font-size:9px;letter-spacing:0.15em;color:var(--gold-bright);text-transform:uppercase;">${activeRitualObj.time}</div>
               <div style="font-family:var(--font-serif);font-size:19px;font-weight:700;margin-top:2px;">${activeRitualObj.title}</div>
-              <p style="font-family:var(--font-serif);font-size:14.5px;color:var(--champagne);margin-top:4px;line-height:1.4;">${activeRitualObj.desc}</p>
-              <div style="font-size:10.5px;color:var(--gold-bright);margin-top:6px;">Dress Code Hint: ${activeRitualObj.dress}</div>
+              <p style="font-family:var(--font-serif);font-size:14.5px;color:#F4E0BC;margin-top:4px;line-height:1.45;">${activeRitualObj.desc}</p>
             </div>
           </div>
 
@@ -1870,13 +2254,30 @@
     function initVideos() {
       cleanupVideos();
 
-      // Kick silent hero loops (needed when switching chapters on iOS/Android)
       document.querySelectorAll(".hero-video").forEach(v => {
         v.muted = true;
         v.play().catch(() => {});
       });
 
-      // Smooth A <-> B crossfade for each Ring Exchange card (supports Compare Both mode)
+      document.querySelectorAll(".banner-video").forEach(v => {
+        v.muted = true;
+        v.play().catch(() => {});
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                v.muted = true;
+                v.play().catch(() => {});
+              } else {
+                try { v.pause(); } catch (e) {}
+              }
+            });
+          }, { threshold: 0.15 });
+          io.observe(v);
+          state.activeObservers.push(io);
+        }
+      });
+
       document.querySelectorAll(".ring-card").forEach(card => {
         const vidA = card.querySelector('[data-ring-vid="a"]');
         const vidB = card.querySelector('[data-ring-vid="b"]');
@@ -1927,7 +2328,6 @@
           p.addEventListener("click", () => playRing(p.getAttribute("data-ring-pick")));
         });
 
-        // Tapping the stage lets Low Power Mode guests start/switch playback on gesture
         if (ringStage) {
           ringStage.addEventListener("click", () => {
             const activeVid = current === "a" ? vidA : vidB;
@@ -1939,7 +2339,6 @@
           });
         }
 
-        // Start smoothly once guest scrolls down to the Ring Exchange card
         if ("IntersectionObserver" in window) {
           const io = new IntersectionObserver(entries => {
             if (entries.some(e => e.isIntersecting)) {
@@ -1971,7 +2370,6 @@
         stage.innerHTML = buildInviteCard(state.chapter);
       }
 
-      document.getElementById("studioFab").style.display = SITE_CONFIG.showStudioButton ? "inline-flex" : "none";
       updateCountdowns();
       bindStageEvents();
       requestAnimationFrame(fitHeroNames);
@@ -1999,10 +2397,7 @@
       });
 
       document.querySelectorAll("[data-modal]").forEach(el => {
-        el.addEventListener("click", e => {
-          if (e.target.closest("[data-upload-slot]")) return;
-          openOverlay(el.getAttribute("data-modal"));
-        });
+        el.addEventListener("click", () => openOverlay(el.getAttribute("data-modal")));
       });
 
       document.querySelectorAll("[data-ritual]").forEach(btn => {
@@ -2018,6 +2413,7 @@
           document.getElementById("rsvpEvent").value = ev;
           document.getElementById("rsvpForm").style.display = "block";
           document.getElementById("rsvpSuccess").style.display = "none";
+          syncRsvpCountState();
           openOverlay("rsvpModal");
         });
       });
@@ -2027,15 +2423,7 @@
       });
 
       document.querySelectorAll("[data-calendar]").forEach(btn => {
-        btn.addEventListener("click", () => downloadICS(btn.getAttribute("data-calendar")));
-      });
-
-      document.querySelectorAll("[data-upload-slot]").forEach(btn => {
-        btn.addEventListener("click", e => {
-          e.stopPropagation();
-          state.uploadTargetSlot = btn.getAttribute("data-upload-slot");
-          document.getElementById("artFileInput").click();
-        });
+        btn.addEventListener("click", () => openAddToCalendar(btn.getAttribute("data-calendar")));
       });
     }
 
@@ -2065,12 +2453,12 @@
     }
 
     /* ============================================================
-       MODALS, .ICS CALENDAR, BLESSINGS & AUDIO CHIME
+       MODALS, SMART ADD-TO-CALENDAR, BLESSINGS & AUDIO CHIME
     ============================================================ */
     function openOverlay(id) {
       document.getElementById(id).classList.add("open");
       if (id === "blessingsModal") renderBlessings();
-      if (id === "studioOverlay") syncStudioInputs();
+      if (id === "hostDashboardOverlay") renderHostDashboard();
     }
     function closeOverlay(id) {
       document.getElementById(id).classList.remove("open");
@@ -2084,10 +2472,53 @@
           : `${cfg.shortCity} Venue & Travel Guide`;
       document.getElementById("venueModalTitle").textContent = cfg.venueName;
       document.getElementById("venueModalAddress").textContent = cfg.venueAddress;
-      document.getElementById("venueModalTravel").textContent = cfg.travelNote;
+
+      const travelWrap = document.getElementById("venueModalTravel");
+      travelWrap.innerHTML = cfg.travelNotes.map(note => `
+        <div class="venue-travel-row">
+          <span class="venue-travel-lbl">${escapeHtml(note.label)}</span>
+          ${escapeHtml(note.value)}
+        </div>
+      `).join("");
+
       document.getElementById("venueMapLinkBtn").onclick = () =>
         window.open(cfg.mapUrl, "_blank", "noopener,noreferrer");
       openOverlay("venueModal");
+    }
+
+    function isIOSDevice() {
+      const ua = navigator.userAgent || "";
+      return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+
+    function openAddToCalendar(chapter) {
+      if (isIOSDevice()) {
+        downloadICS(chapter);
+        return;
+      }
+
+      const cfg = chapter === "engagement" ? SITE_CONFIG.engagement : SITE_CONFIG.marriage;
+      const start = new Date(cfg.dateISO);
+      const end = new Date(start.getTime() + (chapter === "engagement" ? 4 : 6) * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+      const title = `${SITE_CONFIG.coupleNames} — ${chapter === "engagement" ? "Engagement Ceremony" : "Royal Wedding"}`;
+      const location = `${cfg.venueName}, ${cfg.city}`;
+      const details = `The Royal Union (${SITE_CONFIG.heritageLabel})\nVenue Map: ${cfg.mapUrl}`;
+
+      const gcalUrl =
+        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        `&text=${encodeURIComponent(title)}` +
+        `&dates=${fmt(start)}/${fmt(end)}` +
+        `&location=${encodeURIComponent(location)}` +
+        `&details=${encodeURIComponent(details)}`;
+
+      window.open(gcalUrl, "_blank", "noopener,noreferrer");
+      showToast("Opening Google Calendar", {
+        label: "Download .ics",
+        duration: 6500,
+        onClick: () => downloadICS(chapter)
+      });
     }
 
     function downloadICS(chapter) {
@@ -2098,7 +2529,7 @@
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//TheRoyalUnion//BiharKarwar//EN",
+        "PRODID:-//TheRoyalUnion//BegusaraiKarwar//EN",
         "BEGIN:VEVENT",
         `UID:${chapter}-2027@royalunion.invite`,
         `DTSTAMP:${fmt(new Date())}`,
@@ -2119,7 +2550,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`Calendar file downloaded (${chapter}.ics)`);
+      showToast("Calendar file ready");
     }
 
     function renderBlessings() {
@@ -2130,6 +2561,133 @@
           <div class="blessing-author">— ${escapeHtml(b.name)}</div>
         </div>
       `).join("");
+    }
+
+    /* ============================================================
+       PRIVATE ROYAL HOST DASHBOARD (?host=PIN)
+    ============================================================ */
+    function updateHostSyncUI() {
+      const dot = document.getElementById("hostSyncDot");
+      const text = document.getElementById("hostSyncText");
+      const notice = document.getElementById("hostSetupNotice");
+      if (!dot || !text || !notice) return;
+      if (state.firebaseReady) {
+        dot.classList.remove("local");
+        text.textContent = "Live Firebase Firestore Sync";
+        notice.style.display = "none";
+      } else {
+        dot.classList.add("local");
+        text.textContent = "Local Preview Mode";
+        notice.style.display = "block";
+      }
+    }
+
+    function formatCeremonyBadge(val) {
+      if (val === "engagement") return "Engagement (11 Feb)";
+      if (val === "marriage") return "Marriage (17 May)";
+      return "Both Celebrations";
+    }
+
+    function renderHostDashboard() {
+      updateHostSyncUI();
+      const all = state.rsvps;
+
+      let totalGuests = 0;
+      let attendingCount = 0;
+      let engGuests = 0;
+      let marGuests = 0;
+
+      all.forEach(r => {
+        const attending = r.status === "Joyfully Attending";
+        const n = attending ? Math.max(1, Number(r.guestsNum) || 1) : 0;
+        if (attending) {
+          attendingCount += 1;
+          totalGuests += n;
+          if (r.ceremony === "engagement" || r.ceremony === "both") engGuests += n;
+          if (r.ceremony === "marriage" || r.ceremony === "both") marGuests += n;
+        }
+      });
+
+      document.getElementById("statTotalGuests").textContent = totalGuests;
+      document.getElementById("statAttending").textContent = attendingCount;
+      document.getElementById("statEng").textContent = engGuests;
+      document.getElementById("statMar").textContent = marGuests;
+
+      const q = state.hostSearch.trim().toLowerCase();
+      const filtered = all.filter(r => {
+        if (state.hostFilter === "attending" && r.status !== "Joyfully Attending") return false;
+        if (state.hostFilter === "blessings" && r.status !== "Sending Blessings") return false;
+        if (state.hostFilter === "engagement" && !(r.ceremony === "engagement" || r.ceremony === "both")) return false;
+        if (state.hostFilter === "marriage" && !(r.ceremony === "marriage" || r.ceremony === "both")) return false;
+        if (q) {
+          const hay = `${r.name || ""} ${r.note || ""} ${r.ceremony || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("hostRsvpList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center;padding:24px 12px;font-family:var(--font-serif);font-style:italic;font-size:15px;color:var(--champagne-muted);">No matching RSVPs yet. Submit a test response from the invite to preview it live here.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => {
+        const isAtt = r.status === "Joyfully Attending";
+        const timeStr = r.ts ? new Date(r.ts).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+        return `
+          <div class="host-row">
+            <div style="min-width:0;flex:1;">
+              <div class="host-row-name">${escapeHtml(r.name)}</div>
+              <div class="host-row-meta">
+                <span class="host-tag ${isAtt ? "attending" : ""}">${escapeHtml(r.status)}</span>
+                ${isAtt ? `<span class="host-tag">${escapeHtml(r.guestsLabel || (r.guestsNum + " Guest(s)"))}</span>` : ""}
+                <span class="host-tag">${escapeHtml(formatCeremonyBadge(r.ceremony))}</span>
+              </div>
+              ${r.note ? `<div class="host-row-note">“${escapeHtml(r.note)}”</div>` : ""}
+              ${timeStr ? `<div class="host-row-time">${escapeHtml(timeStr)}</div>` : ""}
+            </div>
+            <button class="host-del-btn" type="button" data-del-rsvp="${escapeHtml(r.id)}" title="Delete entry" aria-label="Delete entry">✕</button>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-del-rsvp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-del-rsvp");
+          deleteRsvpRecord(id).catch(() => showToast("Could not delete entry"));
+        });
+      });
+    }
+
+    function exportRsvpsCsv() {
+      if (!state.rsvps.length) {
+        showToast("No RSVPs to export yet");
+        return;
+      }
+      const csvCell = v => `"${String(v == null ? "" : v).split('"').join('""')}"`;
+      const rows = [
+        ["Guest Name", "Attendance", "Guests", "Ceremony", "Note", "Submitted"],
+        ...state.rsvps.map(r => [
+          r.name || "",
+          r.status || "",
+          r.status === "Joyfully Attending" ? (r.guestsNum || 1) : 0,
+          formatCeremonyBadge(r.ceremony),
+          r.note || "",
+          r.ts ? new Date(r.ts).toISOString() : ""
+        ])
+      ];
+      const csv = rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "royal-union-rsvps.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV backup exported");
     }
 
     let audioCtx = null;
@@ -2160,26 +2718,22 @@
       renderStage();
     }
 
-    /* ============================================================
-       HOST STUDIO: LIVE EDIT, COPY CONFIG & EXPORT HTML
-    ============================================================ */
-    function syncStudioInputs() {
-      document.getElementById("studioNames").value = SITE_CONFIG.coupleNames;
-      document.getElementById("studioDefaultChapter").value = SITE_CONFIG.defaultChapter;
-      document.getElementById("studioEngCity").value = SITE_CONFIG.engagement.city;
-      document.getElementById("studioMarCity").value = SITE_CONFIG.marriage.city;
-    }
-
-    function applyStudioChanges() {
-      SITE_CONFIG.coupleNames = document.getElementById("studioNames").value.trim() || SITE_CONFIG.coupleNames;
-      SITE_CONFIG.defaultChapter = document.getElementById("studioDefaultChapter").value;
-      SITE_CONFIG.engagement.city = document.getElementById("studioEngCity").value.trim() || SITE_CONFIG.engagement.city;
-      SITE_CONFIG.marriage.city = document.getElementById("studioMarCity").value.trim() || SITE_CONFIG.marriage.city;
-      renderStage();
-      showToast("Live preview updated!");
+    function syncRsvpCountState() {
+      const statusEl = document.getElementById("rsvpStatus");
+      const countEl = document.getElementById("rsvpCount");
+      if (!statusEl || !countEl) return;
+      countEl.disabled = statusEl.value !== "Joyfully Attending";
     }
 
     function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
@@ -2216,12 +2770,25 @@
     }
 
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, action) {
       const t = document.getElementById("toast");
-      t.textContent = msg;
+      const msgEl = document.getElementById("toastMsg");
+      const btnEl = document.getElementById("toastActionBtn");
+      msgEl.textContent = msg;
+      if (action && action.label && typeof action.onClick === "function") {
+        btnEl.textContent = action.label;
+        btnEl.style.display = "inline-block";
+        btnEl.onclick = () => {
+          t.classList.remove("show");
+          action.onClick();
+        };
+      } else {
+        btnEl.style.display = "none";
+        btnEl.onclick = null;
+      }
       t.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+      toastTimer = setTimeout(() => t.classList.remove("show"), (action && action.duration) || 2800);
     }
 
     function escapeHtml(str) {
@@ -2235,14 +2802,19 @@
     }
 
     /* ============================================================
-       INITIALIZE APP (DOMContentLoaded so slow fonts/videos never stall render)
+       INITIALIZE APP
     ============================================================ */
     function initApp() {
       spawnBokeh();
       renderStage();
       setInterval(updateCountdowns, 1000);
+      initFirebase();
 
-      // Refit hero script once Great Vibes webfont finishes downloading
+      if (state.isHostMode) {
+        document.getElementById("hostReopenBtn").classList.add("visible");
+        openOverlay("hostDashboardOverlay");
+      }
+
       if (document.fonts && document.fonts.ready) {
         Promise.all([
           document.fonts.ready,
@@ -2250,7 +2822,6 @@
         ]).then(() => requestAnimationFrame(fitHeroNames));
       }
 
-      // Desktop View Switcher
       document.querySelectorAll(".switcher-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.viewMode = btn.getAttribute("data-viewmode");
@@ -2259,7 +2830,6 @@
         });
       });
 
-      // Hash change support
       window.addEventListener("hashchange", () => {
         const h = (window.location.hash || "").replace("#", "").toLowerCase();
         if (h === "engagement" || h === "marriage") {
@@ -2268,7 +2838,6 @@
         }
       });
 
-      // Overlay close buttons & backdrop clicks
       document.querySelectorAll("[data-close]").forEach(btn => {
         btn.addEventListener("click", () => closeOverlay(btn.getAttribute("data-close")));
       });
@@ -2278,7 +2847,6 @@
         });
       });
 
-      // Nav Drawer controls
       document.getElementById("closeNavBtn").addEventListener("click", () => closeOverlay("navDrawerOverlay"));
       document.querySelectorAll("#navDrawerOverlay .nav-link[data-nav]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2318,75 +2886,86 @@
         });
       });
       document.getElementById("copyLinkNavBtn").addEventListener("click", () => {
-        copyText(`${window.location.href.split("#")[0]}#${state.chapter}`, "Share link copied!");
+        const cleanBase = `${window.location.origin}${window.location.pathname}`;
+        copyText(`${cleanBase}#${state.chapter}`, "Share link copied!");
         closeOverlay("navDrawerOverlay");
       });
-      document.getElementById("openStudioNavBtn").addEventListener("click", () => {
-        closeOverlay("navDrawerOverlay");
-        openOverlay("studioOverlay");
-      });
 
-      // Studio controls
-      document.getElementById("studioFab").addEventListener("click", () => openOverlay("studioOverlay"));
-      document.getElementById("closeStudioBtn").addEventListener("click", () => closeOverlay("studioOverlay"));
-      document.getElementById("applyStudioBtn").addEventListener("click", applyStudioChanges);
-      document.getElementById("copyConfigBtn").addEventListener("click", () => {
-        copyText(`const SITE_CONFIG = ${JSON.stringify(SITE_CONFIG, null, 2)};`, "SITE_CONFIG snippet copied!");
-      });
-      document.getElementById("exportHtmlBtn").addEventListener("click", () => {
-        const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast("Exported index.html!");
-      });
-
-      // Local PNG upload handler via FileReader
-      document.getElementById("artFileInput").addEventListener("change", e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file || !state.uploadTargetSlot) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          state.sessionImages[state.uploadTargetSlot] = ev.target.result;
-          renderStage();
-          showToast(`Loaded ${state.uploadTargetSlot} preview!`);
-        };
-        reader.readAsDataURL(file);
-        e.target.value = "";
-      });
-
-      // RSVP form submit
-      document.getElementById("rsvpForm").addEventListener("submit", e => {
+      document.getElementById("rsvpStatus").addEventListener("change", syncRsvpCountState);
+      document.getElementById("rsvpForm").addEventListener("submit", async e => {
         e.preventDefault();
         const name = document.getElementById("rsvpName").value.trim();
         const status = document.getElementById("rsvpStatus").value;
-        const count = document.getElementById("rsvpCount").value;
-        document.getElementById("rsvpForm").style.display = "none";
-        document.getElementById("rsvpSuccess").style.display = "block";
-        document.getElementById("rsvpSuccessMsg").textContent =
-          `Thank you, ${name}. Your response (${status}, ${count}) has been recorded for this demo.`;
-        showToast("Royal RSVP confirmed!");
+        const countSel = document.getElementById("rsvpCount");
+        const guestsNum = status === "Joyfully Attending" ? Number(countSel.value) || 1 : 0;
+        const guestsLabel = status === "Joyfully Attending" ? countSel.options[countSel.selectedIndex].text : "Sending Blessings";
+        const ceremony = document.getElementById("rsvpEvent").value;
+        const note = document.getElementById("rsvpNote").value.trim();
+        if (!name) return;
+
+        const submitBtn = document.getElementById("rsvpSubmitBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Saving Response...";
+        try {
+          await saveRsvpRecord({ name, status, guestsNum, guestsLabel, ceremony, note });
+          document.getElementById("rsvpForm").style.display = "none";
+          document.getElementById("rsvpSuccess").style.display = "block";
+          const detailLine = status === "Joyfully Attending"
+            ? `${guestsLabel} · ${formatCeremonyBadge(ceremony)}`
+            : `Sending Blessings · ${formatCeremonyBadge(ceremony)}`;
+          document.getElementById("rsvpSuccessMsg").textContent =
+            `Thank you, ${name}. Your response (${detailLine}) has been received with love.`;
+          e.target.reset();
+          showToast("Royal RSVP confirmed!");
+        } catch (err) {
+          showToast("Could not save RSVP. Please try again.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Confirm Royal RSVP";
+        }
       });
 
-      // Blessings form submit
-      document.getElementById("blessingForm").addEventListener("submit", e => {
+      document.getElementById("blessingForm").addEventListener("submit", async e => {
         e.preventDefault();
         const name = document.getElementById("blessingName").value.trim();
         const message = document.getElementById("blessingMsg").value.trim();
         if (!name || !message) return;
-        state.blessings.unshift({ name, message });
+        const btn = document.getElementById("blessingSubmitBtn");
+        btn.disabled = true;
         try {
-          localStorage.setItem("royal_union_blessings", JSON.stringify(state.blessings));
-        } catch (err) {}
-        e.target.reset();
-        renderBlessings();
-        showToast("Blessing inscribed in ledger!");
+          await saveBlessingRecord(name, message);
+          e.target.reset();
+          showToast("Blessing inscribed in ledger!");
+        } catch (err) {
+          showToast("Could not save blessing. Please try again.");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("hostReopenBtn").addEventListener("click", () => openOverlay("hostDashboardOverlay"));
+      document.getElementById("hostSearchInput").addEventListener("input", e => {
+        state.hostSearch = e.target.value;
+        renderHostDashboard();
+      });
+      document.querySelectorAll("#hostFilters [data-hfilter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.hostFilter = btn.getAttribute("data-hfilter");
+          document.querySelectorAll("#hostFilters [data-hfilter]").forEach(b =>
+            b.classList.toggle("active", b === btn)
+          );
+          renderHostDashboard();
+        });
+      });
+      document.getElementById("hostExportCsvBtn").addEventListener("click", exportRsvpsCsv);
+      document.getElementById("hostRefreshBtn").addEventListener("click", () => {
+        if (state.firebaseReady) {
+          subscribeHostRsvps();
+        } else {
+          state.rsvps = readLocal("royal_union_rsvps", []);
+          renderHostDashboard();
+        }
+        showToast("Dashboard refreshed");
       });
 
       window.addEventListener("resize", () => {
